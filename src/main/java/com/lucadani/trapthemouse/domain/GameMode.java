@@ -2,5 +2,6 @@ package com.lucadani.trapthemouse.domain;
 
 public enum GameMode {
     PLAYER_VS_AI,
-    MULTIPLAYER
+    MULTIPLAYER,
+    DAILY_PUZZLE
 }

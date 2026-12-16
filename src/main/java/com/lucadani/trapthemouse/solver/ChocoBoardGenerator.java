@@ -23,34 +23,38 @@ public class ChocoBoardGenerator {
     }
 
     public HexBoard generate(Difficulty difficulty, int boardSize) {
+        return generateWithOptionalSeed(difficulty, boardSize, null);
+    }
+
+    public HexBoard generateDeterministic(Difficulty difficulty, long seed) {
+        return generateWithOptionalSeed(difficulty, HexBoard.DEFAULT_SIZE, seed);
+    }
+
+    private HexBoard generateWithOptionalSeed(Difficulty difficulty, int boardSize, Long baseSeed) {
         int centerRow = boardSize / 2;
         int centerCol = boardSize / 2;
         int centerIndex = centerRow * boardSize + centerCol;
 
-        // Loop until a CSP solution gives the mouse an open path to the border
         for (int attempt = 0; attempt < 25; attempt++) {
-            HexBoard candidate = solveCspBoard(difficulty.getInitialWalls(), boardSize, centerIndex);
+            long seed = (baseSeed != null)
+                ? (baseSeed + attempt * 9973L)
+                : ThreadLocalRandom.current().nextLong();
+            HexBoard candidate = solveCspBoard(difficulty.getInitialWalls(), boardSize, centerIndex, seed);
             if (candidate != null && hasEscapePath(candidate)) {
                 return candidate;
             }
         }
-
-        // Guaranteed fallback in case all attempts blocked the border
-        return generateFallbackBoard(difficulty.getInitialWalls(), boardSize);
+        return generateFallbackBoard(difficulty.getInitialWalls(), boardSize, baseSeed);
     }
 
-    private HexBoard solveCspBoard(int targetWalls, int boardSize, int centerIndex) {
+    private HexBoard solveCspBoard(int targetWalls, int boardSize, int centerIndex, long seed) {
         int totalCells = boardSize * boardSize;
         Model model = new Model("TrapTheMouse-BoardGenerator");
         BoolVar[] cells = model.boolVarArray("cell", totalCells);
 
-        // Constraint: The mouse's initial cell must not be a wall
         model.arithm(cells[centerIndex], "=", 0).post();
-
-        // Constraint: Exact number of walls set by the difficulty level
         model.sum(cells, "=", targetWalls).post();
 
-        // Hexagonal neighborhood local constraints for natural scattering
         HexGrid<BoolVar> varGrid = new HexGrid<>(boardSize, boardSize, (r, c) -> cells[r * boardSize + c]);
         HexCoord centerCoord = new HexCoord(boardSize / 2, boardSize / 2);
 
@@ -59,14 +63,11 @@ public class ChocoBoardGenerator {
                 HexCoord coord = new HexCoord(r, c);
                 var neighborCoords = varGrid.neighbors(coord);
                 BoolVar[] neighborVars = neighborCoords.stream().map(varGrid::get).toArray(BoolVar[]::new);
-
-                // Max 2 walls adjacent to the mouse (at least 4 open directions) and max 3 elsewhere to prevent dense clusters
                 model.sum(neighborVars, "<=", coord.equals(centerCoord) ? 2 : 3).post();
             }
         }
 
         Solver solver = model.getSolver();
-        long seed = ThreadLocalRandom.current().nextLong();
         solver.setSearch(Search.randomSearch(cells, seed));
         solver.limitTime("150ms");
 
@@ -83,7 +84,6 @@ public class ChocoBoardGenerator {
         return board;
     }
 
-    // Checks using BFS on HexGrid whether the mouse can reach at least one edge cell.
     public boolean hasEscapePath(HexBoard board) {
         int size = board.getSize();
         HexGrid<CellState> grid = board.getGrid();
@@ -110,7 +110,7 @@ public class ChocoBoardGenerator {
         return false;
     }
 
-    private HexBoard generateFallbackBoard(int targetWalls, int boardSize) {
+    private HexBoard generateFallbackBoard(int targetWalls, int boardSize, Long baseSeed) {
         HexBoard board = new HexBoard(boardSize);
         HexCoord center = board.getMousePos();
 
@@ -119,7 +119,8 @@ public class ChocoBoardGenerator {
                 .filter(coord -> !coord.equals(center))
                 .collect(Collectors.toCollection(ArrayList::new));
 
-        Collections.shuffle(candidates, ThreadLocalRandom.current());
+        Random rng = (baseSeed != null) ? new Random(baseSeed) : ThreadLocalRandom.current();
+        Collections.shuffle(candidates, rng);
 
         Predicate<HexCoord> tryPlaceValidWall = coord -> {
             if (!board.placeWall(coord)) {

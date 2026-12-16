@@ -1,7 +1,9 @@
 package com.lucadani.trapthemouse.endpoint;
 
 import com.lucadani.trapthemouse.domain.PlayerRole;
+import com.lucadani.trapthemouse.dto.DailyPuzzleStatusDto;
 import com.lucadani.trapthemouse.dto.GameStateDto;
+import com.lucadani.trapthemouse.dto.MatchmakingStatusDto;
 import com.lucadani.trapthemouse.model.Difficulty;
 import com.lucadani.trapthemouse.service.GameService;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
@@ -20,6 +22,16 @@ public class GameEndpoint {
     }
 
     @NonNull
+    public DailyPuzzleStatusDto getDailyPuzzleStatus(@NonNull String playerId) {
+        return gameService.getDailyPuzzleStatus(playerId);
+    }
+
+    @NonNull
+    public GameStateDto startDailyPuzzleGame(@NonNull String playerId) {
+        return gameService.startDailyPuzzleGame(playerId);
+    }
+
+    @NonNull
     public GameStateDto startSinglePlayerGame(@NonNull Difficulty difficulty, @NonNull String playerId) {
         return gameService.startSinglePlayerGame(difficulty, playerId);
     }
@@ -35,6 +47,15 @@ public class GameEndpoint {
     }
 
     @NonNull
+    public MatchmakingStatusDto findOrPollQuickMatch(@NonNull String playerId, @NonNull Difficulty preferredDifficulty) {
+        return gameService.findOrPollQuickMatch(playerId, preferredDifficulty);
+    }
+
+    public void cancelQuickMatch(@NonNull String playerId) {
+        gameService.cancelQuickMatch(playerId);
+    }
+
+    @NonNull
     public GameStateDto getGameState(@NonNull String gameId) {
         return gameService.getGameState(gameId);
     }
@@ -42,6 +63,11 @@ public class GameEndpoint {
     @NonNull
     public GameStateDto makeMove(@NonNull String gameId, @NonNull String playerId, int row, int col) {
         return gameService.makeMove(gameId, playerId, row, col);
+    }
+
+    @NonNull
+    public GameStateDto forfeitMultiplayerGame(@NonNull String gameId, @NonNull String playerId) {
+        return gameService.forfeitMultiplayerGame(gameId, playerId);
     }
 
     public Flux<@NonNull GameStateDto> subscribeToGame(@NonNull String gameId) {

@@ -26,7 +26,29 @@ class GameServiceTest {
 
     @BeforeEach
     void setUp() {
-        gameService = new GameService();
+        gameService = new GameService(new PlayerStatsService(null) {
+            @Override
+            public void recordTrainingMatch(String clerkUserId, String displayName, String avatarUrl, Difficulty difficulty, boolean won, int movesCount) {
+                // No-op in unit tests
+            }
+
+            @Override
+            public void recordMultiplayerMatch(
+                com.lucadani.trapthemouse.security.AuthenticatedPlayerContext.ClerkUserInfo trapperAcc,
+                com.lucadani.trapthemouse.security.AuthenticatedPlayerContext.ClerkUserInfo mouseAcc,
+                Difficulty difficulty,
+                boolean trapperWon,
+                int movesCount,
+                String forfeitedUserId
+            ) {
+                // No-op in unit tests
+            }
+
+            @Override
+            public int getCurrentPvpRating(String clerkUserId) {
+                return 0;
+            }
+        });
     }
 
     /**

@@ -1,5 +1,19 @@
 vaadin:
   launch-browser: true
+
 spring:
   application:
     name: trapthemouse
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/trapthemouse;AUTO_SERVER=TRUE}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  clerk:
+    issuer-uri: ${CLERK_ISSUER_URI:}

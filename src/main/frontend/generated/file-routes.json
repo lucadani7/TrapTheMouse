@@ -1,0 +1,24 @@
+[
+  {
+    "route": "",
+    "flowLayout": false,
+    "params": {},
+    "title": "Main Layout",
+    "children": [
+      {
+        "route": "",
+        "flowLayout": false,
+        "params": {},
+        "title": "Trap The Mouse"
+      },
+      {
+        "route": "*",
+        "flowLayout": false,
+        "params": {
+          "*": "*"
+        },
+        "title": "Not Found"
+      }
+    ]
+  }
+]
