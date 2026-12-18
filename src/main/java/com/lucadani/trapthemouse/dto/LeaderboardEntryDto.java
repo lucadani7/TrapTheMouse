@@ -11,5 +11,4 @@ public record LeaderboardEntryDto(
     int pvpPlayed,
     int bestStreak,
     int pvpRating,
-    String league
-) {}
+    String league) {}

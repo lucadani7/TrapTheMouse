@@ -11,163 +11,163 @@ import { n as k, t as A } from "./base-panel-XWEQd25F.js";
 import { n as j, r as M, t as N } from "./lit-renderer-DVJxWUIs.js";
 //#region node_modules/@vaadin/select/src/lit/renderer-directives.js
 var P, F, I = e((() => {
-	M(), j(), P = class extends N {
-		addRenderer() {
-			this.element.renderer = (e, t) => {
-				this.renderRenderer(e, t);
-			};
-		}
-		runRenderer() {
-			this.element.requestContentUpdate();
-		}
-		removeRenderer() {
-			this.element.renderer = null;
-		}
-	}, F = b(P);
+  M(), j(), P = class extends N {
+    addRenderer() {
+      this.element.renderer = (e, t) => {
+        this.renderRenderer(e, t);
+      };
+    }
+    runRenderer() {
+      this.element.requestContentUpdate();
+    }
+    removeRenderer() {
+      this.element.renderer = null;
+    }
+  }, F = b(P);
 })), L = e((() => {
-	I();
+  I();
 })), R, z = e((() => {
-	if (_(), R = window.Vaadin.copilot.tree, !R) throw Error("Tried to access copilot tree before it was initialized.");
+  if (_(), R = window.Vaadin.copilot.tree, !R) throw Error("Tried to access copilot tree before it was initialized.");
 })), B, V, H = e((() => {
-	B = [
-		{
-			dismissId: "connection-lost",
-			title: "Connection lost",
-			description: "Shown when Copilot loses its frontend connection."
-		},
-		{
-			dismissId: "copilot-ide-plugin-missing",
-			title: "IDE plugin recommendation",
-			description: "Shown when additional IDE integration features are available but the IDE plugin is not active."
-		},
-		{
-			dismissId: "devmode",
-			title: "Development mode reminder",
-			description: "Shown when the app is running in development mode."
-		},
-		{
-			dismissId: "java-modification-no-hotswap",
-			title: "Java hotswap recommendation",
-			description: "Shown when Java source changes are made without hotswap support."
-		},
-		{
-			dismissId: "react_route_component_is_class",
-			title: "React class component limitation",
-			description: "Shown when a route uses a class component and Copilot functionality is reduced."
-		},
-		{
-			dismissId: "variable-renamed",
-			title: "Variable renamed",
-			description: "Shown when Copilot renames a generated Java variable."
-		},
-		{
-			dismissId: "view-deleted-restart-required",
-			title: "Route view deleted",
-			description: "Shown when a deleted route requires a restart to fully apply."
-		}
-	], V = B.slice().sort((e, t) => e.title.localeCompare(t.title));
+  B = [
+    {
+      dismissId: "connection-lost",
+      title: "Connection lost",
+      description: "Shown when Copilot loses its frontend connection."
+    },
+    {
+      dismissId: "copilot-ide-plugin-missing",
+      title: "IDE plugin recommendation",
+      description: "Shown when additional IDE integration features are available but the IDE plugin is not active."
+    },
+    {
+      dismissId: "devmode",
+      title: "Development mode reminder",
+      description: "Shown when the app is running in development mode."
+    },
+    {
+      dismissId: "java-modification-no-hotswap",
+      title: "Java hotswap recommendation",
+      description: "Shown when Java source changes are made without hotswap support."
+    },
+    {
+      dismissId: "react_route_component_is_class",
+      title: "React class component limitation",
+      description: "Shown when a route uses a class component and Copilot functionality is reduced."
+    },
+    {
+      dismissId: "variable-renamed",
+      title: "Variable renamed",
+      description: "Shown when Copilot renames a generated Java variable."
+    },
+    {
+      dismissId: "view-deleted-restart-required",
+      title: "Route view deleted",
+      description: "Shown when a deleted route requires a restart to fully apply."
+    }
+  ], V = B.slice().sort((e, t) => e.title.localeCompare(t.title));
 })), U, W;
 //#endregion
 e((() => {
-	g(), o(), i(), r(), S(), L(), O(), z(), H(), E(), y(), k(), n(), u(), C(), h(), U = class extends A {
-		constructor(...e) {
-			super(...e), this.selectedTab = 0, this.activationShortcutEnabled = T.isActivationShortcut(), this.aiUsage = T.isAIUsageAllowed(), this.sendErrorReportsAllowed = T.isSendErrorReportsAllowed(), this.hideCopilotRequestOngoing = !1, this.hideCopilotDialogVisible = !1, this.sizeItems = [{
-				label: "Default",
-				value: "default"
-			}, {
-				label: "Compact",
-				value: "compact"
-			}], this.themeItems = [
-				{
-					label: "System",
-					value: "system"
-				},
-				{
-					label: "Light",
-					value: "light"
-				},
-				{
-					label: "Dark",
-					value: "dark"
-				}
-			], this.toolbarExpandModeItems = [
-				{
-					label: "Proximity",
-					value: "proximity",
-					description: "The toolbar expands and becomes fully visible as the mouse pointer approaches it."
-				},
-				{
-					label: "Click",
-					value: "click",
-					description: "The toolbar expands and becomes fully visible when Play mode is clicked."
-				},
-				{
-					label: "Hover",
-					value: "hover",
-					description: "The toolbar expands and becomes fully visible when the mouse hovers over it."
-				},
-				{
-					label: "Always expanded",
-					value: "always",
-					description: "The toolbar remains fully visible at all times and never collapses or becomes translucent."
-				},
-				{
-					label: "Disabled",
-					value: "never",
-					description: "Only Play mode is visible. Changing Copilot mode is not available, and keyboard shortcuts are disabled."
-				}
-			], this.badgePositionItems = [{
-				label: "Smart",
-				value: "smart",
-				description: "Automatically finds the best position by avoiding overlaps with nearby elements."
-			}, {
-				label: "Static",
-				value: "static",
-				description: "Keeps the badge in a predefined position regardless of surrounding elements."
-			}], this.aiUsageItems = [
-				{
-					label: "Ask each time",
-					value: "ask"
-				},
-				{
-					label: "Allow",
-					value: "yes"
-				},
-				{
-					label: "Deny",
-					value: "no"
-				}
-			], this.aiProviderItems = [{
-				label: "Any region",
-				value: "ANY"
-			}, {
-				label: "EU only",
-				value: "EU_ONLY"
-			}], this.toggleActivationShortcut = () => {
-				this.trackPanelEvent("use-settings", {
-					source: "activationShortcut",
-					selected: !this.activationShortcutEnabled,
-					previous: this.activationShortcutEnabled
-				}), this.activationShortcutEnabled = !this.activationShortcutEnabled, T.setActivationShortcut(this.activationShortcutEnabled);
-			}, this.toggleSendErrorReports = () => {
-				this.trackPanelEvent("use-settings", {
-					source: "sendErrorReports",
-					selected: !this.sendErrorReportsAllowed,
-					previous: this.sendErrorReportsAllowed
-				}), this.sendErrorReportsAllowed = !this.sendErrorReportsAllowed, T.setSendErrorReportsAllowed(this.sendErrorReportsAllowed);
-			};
-		}
-		connectedCallback() {
-			super.connectedCallback(), this.classList.add("flex", "flex-col", "h-full");
-		}
-		updated(e) {
-			super.updated(e);
-		}
-		renderKbd(e) {
-			return w(e.replace(/<kbd([^>]*)class="([^"]*)"/, "<kbd$1class=\"$2 font-sans ms-auto\"").replace(/<kbd(?![^>]*class=)/, "<kbd class=\"font-sans ms-auto\""));
-		}
-		render() {
-			return c`
+  g(), o(), i(), r(), S(), L(), O(), z(), H(), E(), y(), k(), n(), u(), C(), h(), U = class extends A {
+    constructor(...e) {
+      super(...e), this.selectedTab = 0, this.activationShortcutEnabled = T.isActivationShortcut(), this.aiUsage = T.isAIUsageAllowed(), this.sendErrorReportsAllowed = T.isSendErrorReportsAllowed(), this.hideCopilotRequestOngoing = !1, this.hideCopilotDialogVisible = !1, this.sizeItems = [{
+        label: "Default",
+        value: "default"
+      }, {
+        label: "Compact",
+        value: "compact"
+      }], this.themeItems = [
+        {
+          label: "System",
+          value: "system"
+        },
+        {
+          label: "Light",
+          value: "light"
+        },
+        {
+          label: "Dark",
+          value: "dark"
+        }
+      ], this.toolbarExpandModeItems = [
+        {
+          label: "Proximity",
+          value: "proximity",
+          description: "The toolbar expands and becomes fully visible as the mouse pointer approaches it."
+        },
+        {
+          label: "Click",
+          value: "click",
+          description: "The toolbar expands and becomes fully visible when Play mode is clicked."
+        },
+        {
+          label: "Hover",
+          value: "hover",
+          description: "The toolbar expands and becomes fully visible when the mouse hovers over it."
+        },
+        {
+          label: "Always expanded",
+          value: "always",
+          description: "The toolbar remains fully visible at all times and never collapses or becomes translucent."
+        },
+        {
+          label: "Disabled",
+          value: "never",
+          description: "Only Play mode is visible. Changing Copilot mode is not available, and keyboard shortcuts are disabled."
+        }
+      ], this.badgePositionItems = [{
+        label: "Smart",
+        value: "smart",
+        description: "Automatically finds the best position by avoiding overlaps with nearby elements."
+      }, {
+        label: "Static",
+        value: "static",
+        description: "Keeps the badge in a predefined position regardless of surrounding elements."
+      }], this.aiUsageItems = [
+        {
+          label: "Ask each time",
+          value: "ask"
+        },
+        {
+          label: "Allow",
+          value: "yes"
+        },
+        {
+          label: "Deny",
+          value: "no"
+        }
+      ], this.aiProviderItems = [{
+        label: "Any region",
+        value: "ANY"
+      }, {
+        label: "EU only",
+        value: "EU_ONLY"
+      }], this.toggleActivationShortcut = () => {
+        this.trackPanelEvent("use-settings", {
+          source: "activationShortcut",
+          selected: !this.activationShortcutEnabled,
+          previous: this.activationShortcutEnabled
+        }), this.activationShortcutEnabled = !this.activationShortcutEnabled, T.setActivationShortcut(this.activationShortcutEnabled);
+      }, this.toggleSendErrorReports = () => {
+        this.trackPanelEvent("use-settings", {
+          source: "sendErrorReports",
+          selected: !this.sendErrorReportsAllowed,
+          previous: this.sendErrorReportsAllowed
+        }), this.sendErrorReportsAllowed = !this.sendErrorReportsAllowed, T.setSendErrorReportsAllowed(this.sendErrorReportsAllowed);
+      };
+    }
+    connectedCallback() {
+      super.connectedCallback(), this.classList.add("flex", "flex-col", "h-full");
+    }
+    updated(e) {
+      super.updated(e);
+    }
+    renderKbd(e) {
+      return w(e.replace(/<kbd([^>]*)class="([^"]*)"/, "<kbd$1class=\"$2 font-sans ms-auto\"").replace(/<kbd(?![^>]*class=)/, "<kbd class=\"font-sans ms-auto\""));
+    }
+    render() {
+      return c`
       <vaadin-tabs>
         <vaadin-tab ?selected=${this.selectedTab === 0} @click=${() => this.selectedTab = 0}>General</vaadin-tab>
         <vaadin-tab ?selected=${this.selectedTab === 1} @click=${() => this.selectedTab = 1}>Shortcuts</vaadin-tab>
@@ -180,10 +180,10 @@ e((() => {
       ${this.selectedTab === 1 ? this.renderShortcutsTab() : null} ${this.selectedTab === 2 ? this.renderAiTab() : null}
       ${this.selectedTab === 3 ? this.renderNotificationTab() : null}
     `;
-		}
-		renderGeneralTab() {
-			let e = T.getSelectedSize(), t = T.getSelectedTheme(), n = T.getToolbarExpandMode(), r = T.getBadgePositionMode();
-			return c`
+    }
+    renderGeneralTab() {
+      let e = T.getSelectedSize(), t = T.getSelectedTheme(), n = T.getToolbarExpandMode(), r = T.getBadgePositionMode();
+      return c`
       <div class="border-dashed flex flex-col flex-grow divide-y pb-4 pt-0.5 px-4" part="general-tab-container">
         <div class="flex gap-2 items-start justify-between py-2">
           <label class="py-1.5" id="size">Size</label>
@@ -194,13 +194,13 @@ e((() => {
             .items="${this.sizeItems}"
             .value="${e}"
             @change="${(t) => {
-				let n = t.target.value;
-				this.trackPanelEvent("use-settings", {
-					source: "size",
-					selected: n,
-					previous: e
-				}), T.setSelectedSize(n);
-			}}"></vaadin-select>
+        let n = t.target.value;
+        this.trackPanelEvent("use-settings", {
+          source: "size",
+          selected: n,
+          previous: e
+        }), T.setSelectedSize(n);
+      }}"></vaadin-select>
         </div>
         <div class="flex gap-2 items-start justify-between py-2">
           <label class="py-1.5" id="theme">Theme</label>
@@ -211,13 +211,13 @@ e((() => {
             .items="${this.themeItems}"
             .value="${t}"
             @change="${(e) => {
-				let n = e.target.value;
-				this.trackPanelEvent("use-settings", {
-					source: "theme",
-					selected: n,
-					previous: t
-				}), T.setSelectedTheme(n);
-			}}"></vaadin-select>
+        let n = e.target.value;
+        this.trackPanelEvent("use-settings", {
+          source: "theme",
+          selected: n,
+          previous: t
+        }), T.setSelectedTheme(n);
+      }}"></vaadin-select>
         </div>
         <div class="flex gap-2 items-start justify-between py-2">
           <div class="flex flex-col py-1.5">
@@ -242,13 +242,13 @@ e((() => {
                 </vaadin-list-box>
               `)}
             @change="${(e) => {
-				let t = e.target.value;
-				this.trackPanelEvent("use-settings", {
-					source: "toolbarExpandMode",
-					selected: t,
-					previous: T.getToolbarExpandMode()
-				}), T.setToolbarExpandMode(t);
-			}}"></vaadin-select>
+        let t = e.target.value;
+        this.trackPanelEvent("use-settings", {
+          source: "toolbarExpandMode",
+          selected: t,
+          previous: T.getToolbarExpandMode()
+        }), T.setToolbarExpandMode(t);
+      }}"></vaadin-select>
         </div>
         <div class="flex gap-2 items-start justify-between py-2">
           <div class="flex flex-col py-1.5">
@@ -273,13 +273,13 @@ e((() => {
                 </vaadin-list-box>
               `)}
             @change="${(e) => {
-				let t = e.target.value;
-				this.trackPanelEvent("use-settings", {
-					source: "badgePosition",
-					selected: t,
-					previous: T.getBadgePositionMode()
-				}), T.setBadgePositionMode(t);
-			}}"></vaadin-select>
+        let t = e.target.value;
+        this.trackPanelEvent("use-settings", {
+          source: "badgePosition",
+          selected: t,
+          previous: T.getBadgePositionMode()
+        }), T.setBadgePositionMode(t);
+      }}"></vaadin-select>
         </div>
         <div class="flex gap-2 justify-between mb-4 py-3.5">
           <div class="flex flex-col">
@@ -319,8 +319,8 @@ e((() => {
         .opened="${this.hideCopilotDialogVisible}"
         .noCloseOnOutsideClick=${this.hideCopilotRequestOngoing}
         @cancel=${() => {
-				this.hideCopilotDialogVisible = !1;
-			}}
+        this.hideCopilotDialogVisible = !1;
+      }}
         @confirm=${this.onDisableConfirm}>
         This will hide the Copilot until the server restarts. The page will reload to apply the change. Do you want to
         continue?
@@ -332,10 +332,10 @@ e((() => {
             ` : null}
       </vaadin-confirm-dialog>
     `;
-		}
-		renderShortcutsTab() {
-			let e = R.hasFlowComponents();
-			return c`<div class="flex flex-col gap-4 pb-2 pt-4 px-4 ">
+    }
+    renderShortcutsTab() {
+      let e = R.hasFlowComponents();
+      return c`<div class="flex flex-col gap-4 pb-2 pt-4 px-4 ">
       <div class="flex justify-between">
         <div class="flex flex-col">
           <label id="enable-shortcuts-label">Enable keyboard shortcut</label>
@@ -435,10 +435,10 @@ e((() => {
         </ul>
       </div>
     </div>`;
-		}
-		renderAiTab() {
-			let e = v.userInfo?.copilotProjectCannotLeaveLocalhost ?? !1, t = e ? "no" : this.aiUsage, n = v.userInfo?.copilotProjectCannotLeaveEU ? "EU_ONLY" : "ANY";
-			return c`<div class="border-dashed flex flex-col divide-y px-4 py-0.5">
+    }
+    renderAiTab() {
+      let e = v.userInfo?.copilotProjectCannotLeaveLocalhost ?? !1, t = e ? "no" : this.aiUsage, n = v.userInfo?.copilotProjectCannotLeaveEU ? "EU_ONLY" : "ANY";
+      return c`<div class="border-dashed flex flex-col divide-y px-4 py-0.5">
       <div class="flex gap-2 items-start justify-between py-2">
         <div class="flex flex-col py-1.5">
           <label id="ai-usage">AI usage</label>
@@ -455,12 +455,12 @@ e((() => {
           .value="${t}"
           ?disabled="${e}"
           @value-changed="${(n) => {
-				e || (n.detail.value !== t && this.trackPanelEvent("use-settings", {
-					source: "aiUsage",
-					selected: n.detail.value,
-					previous: t
-				}), this.aiUsage = n.detail.value, T.setAIUsageAllowed(n.detail.value));
-			}}"></vaadin-select>
+        e || (n.detail.value !== t && this.trackPanelEvent("use-settings", {
+          source: "aiUsage",
+          selected: n.detail.value,
+          previous: t
+        }), this.aiUsage = n.detail.value, T.setAIUsageAllowed(n.detail.value));
+      }}"></vaadin-select>
       </div>
       <div class="flex gap-2 items-start justify-between py-2">
         <div class="flex flex-col py-1.5">
@@ -476,13 +476,13 @@ e((() => {
           disabled></vaadin-select>
       </div>
     </div>`;
-		}
-		renderNotificationTab() {
-			return c`
+    }
+    renderNotificationTab() {
+      return c`
       <div class="border-dashed flex flex-col divide-y px-4 py-0.5">
         ${V.map((e) => {
-				let t = !T.isNotificationDismissed(e.dismissId);
-				return c`
+        let t = !T.isNotificationDismissed(e.dismissId);
+        return c`
             <div
               class="flex gap-2 items-start justify-between py-3.5"
               data-test-id="notification-setting-${e.dismissId}">
@@ -500,30 +500,30 @@ e((() => {
               </copilot-toggle-button>
             </div>
           `;
-			})}
+      })}
       </div>
     `;
-		}
-		toggleNotificationSetting(e, t) {
-			if (!t) {
-				T.removeDismissedNotification(e);
-				return;
-			}
-			T.addDismissedNotification(e);
-		}
-		handleHideCopilotButtonClick() {
-			this.hideCopilotDialogVisible = !0;
-		}
-		onDisableConfirm() {
-			this.hideCopilotRequestOngoing = !0, t(`${d}hide-copilot`, {}, (e) => {
-				x(e.data, {}) || (this.hideCopilotRequestOngoing = !1, window.location.reload());
-			});
-		}
-	}, f([m()], U.prototype, "selectedTab", void 0), f([m()], U.prototype, "activationShortcutEnabled", void 0), f([m()], U.prototype, "aiUsage", void 0), f([m()], U.prototype, "sendErrorReportsAllowed", void 0), f([m()], U.prototype, "hideCopilotRequestOngoing", void 0), f([m()], U.prototype, "hideCopilotDialogVisible", void 0), U = f([p("copilot-settings-panel")], U), W = {
-		header: "Settings",
-		tag: l.SETTINGS
-	}, window.Vaadin.copilot.plugins.push({ init(e) {
-		e.addPanel(W);
-	} });
+    }
+    toggleNotificationSetting(e, t) {
+      if (!t) {
+        T.removeDismissedNotification(e);
+        return;
+      }
+      T.addDismissedNotification(e);
+    }
+    handleHideCopilotButtonClick() {
+      this.hideCopilotDialogVisible = !0;
+    }
+    onDisableConfirm() {
+      this.hideCopilotRequestOngoing = !0, t(`${d}hide-copilot`, {}, (e) => {
+        x(e.data, {}) || (this.hideCopilotRequestOngoing = !1, window.location.reload());
+      });
+    }
+  }, f([m()], U.prototype, "selectedTab", void 0), f([m()], U.prototype, "activationShortcutEnabled", void 0), f([m()], U.prototype, "aiUsage", void 0), f([m()], U.prototype, "sendErrorReportsAllowed", void 0), f([m()], U.prototype, "hideCopilotRequestOngoing", void 0), f([m()], U.prototype, "hideCopilotDialogVisible", void 0), U = f([p("copilot-settings-panel")], U), W = {
+    header: "Settings",
+    tag: l.SETTINGS
+  }, window.Vaadin.copilot.plugins.push({ init(e) {
+    e.addPanel(W);
+  } });
 }))();
 export { U as CopilotSettingsPanel, W as panelConfig };

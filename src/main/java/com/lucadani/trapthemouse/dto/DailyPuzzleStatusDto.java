@@ -18,5 +18,4 @@ public record DailyPuzzleStatusDto(
     @Nullable Integer todayMoves,
     int currentDailyStreak,
     int bestDailyStreak,
-    boolean eligibleForDmzPardon
-) {}
+    boolean eligibleForDmzPardon) {}

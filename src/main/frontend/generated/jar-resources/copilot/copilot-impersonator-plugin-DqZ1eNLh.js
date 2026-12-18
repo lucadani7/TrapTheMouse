@@ -6,43 +6,43 @@ import { n as v, t as y } from "./early-project-state-LGwavSyI.js";
 import { n as b, t as x } from "./base-panel-XWEQd25F.js";
 //#region frontend/copilot/application-user-switcher.ts
 function S(e) {
-	return t("copilot-switch-user", { username: e }, (e) => e.data.error ? {
-		success: !1,
-		errorMessage: e.data.error.message
-	} : { success: !0 });
+  return t("copilot-switch-user", { username: e }, (e) => e.data.error ? {
+    success: !1,
+    errorMessage: e.data.error.message
+  } : { success: !0 });
 }
 var C = e((() => {
-	n();
+  n();
 })), w, T;
 //#endregion
 e((() => {
-	a(), m(), r(), b(), i(), C(), _(), v(), h(), p(), w = class extends x {
-		constructor(...e) {
-			super(...e), this.username = "", this.errorMessage = "", this.isLoading = !1, this.handleKeyDown = async (e) => {
-				e.key === "Enter" && this.username && !this.isLoading && await this.handleSwitchUser();
-			}, this.handleSwitchUser = async () => {
-				if (!(!this.username || this.isLoading)) {
-					this.isLoading = !0, this.errorMessage = "";
-					try {
-						let e = await S(this.username);
-						e.success ? (this.trackPanelEvent("use-impersonator", { source: "switchUser" }), g.addRecentSwitchedUsername(this.username), globalThis.location.reload()) : (this.errorMessage = e.errorMessage, this.isLoading = !1);
-					} catch {
-						this.errorMessage = "An unexpected error occurred", this.isLoading = !1;
-					}
-				}
-			}, this.switchToRecentUser = async (e) => {
-				this.username = e, await this.handleSwitchUser();
-			}, this.removeRecentUser = (e, t) => {
-				t.stopPropagation(), g.removeRecentSwitchedUsername(e), this.requestUpdate();
-			};
-		}
-		connectedCallback() {
-			super.connectedCallback(), this.classList.add("contents"), this.reaction(() => g.getRecentSwitchedUsernames(), () => {
-				this.requestUpdate();
-			});
-		}
-		render() {
-			if (!y.springSecurityEnabled) return s`
+  a(), m(), r(), b(), i(), C(), _(), v(), h(), p(), w = class extends x {
+    constructor(...e) {
+      super(...e), this.username = "", this.errorMessage = "", this.isLoading = !1, this.handleKeyDown = async (e) => {
+        e.key === "Enter" && this.username && !this.isLoading && await this.handleSwitchUser();
+      }, this.handleSwitchUser = async () => {
+        if (!(!this.username || this.isLoading)) {
+          this.isLoading = !0, this.errorMessage = "";
+          try {
+            let e = await S(this.username);
+            e.success ? (this.trackPanelEvent("use-impersonator", { source: "switchUser" }), g.addRecentSwitchedUsername(this.username), globalThis.location.reload()) : (this.errorMessage = e.errorMessage, this.isLoading = !1);
+          } catch {
+            this.errorMessage = "An unexpected error occurred", this.isLoading = !1;
+          }
+        }
+      }, this.switchToRecentUser = async (e) => {
+        this.username = e, await this.handleSwitchUser();
+      }, this.removeRecentUser = (e, t) => {
+        t.stopPropagation(), g.removeRecentSwitchedUsername(e), this.requestUpdate();
+      };
+    }
+    connectedCallback() {
+      super.connectedCallback(), this.classList.add("contents"), this.reaction(() => g.getRecentSwitchedUsernames(), () => {
+        this.requestUpdate();
+      });
+    }
+    render() {
+      if (!y.springSecurityEnabled) return s`
         <div class="flex flex-col items-center pb-4 px-4">
           <vaadin-icon class="icon-lg mb-2" .svg="${o.accountCircle}"></vaadin-icon>
           <h3 class="mb-0.5 mt-0 text-semibold text-sm">Spring Security Disabled</h3>
@@ -51,8 +51,8 @@ e((() => {
           </p>
         </div>
       `;
-			let e = g.getRecentSwitchedUsernames();
-			return s`
+      let e = g.getRecentSwitchedUsernames();
+      return s`
       <div class="flex flex-col gap-4 pb-4 px-4">
         <div class="flex gap-4 items-baseline">
           <vaadin-text-field
@@ -63,8 +63,8 @@ e((() => {
             .invalid="${this.errorMessage !== ""}"
             ?disabled="${this.isLoading}"
             @value-changed="${(e) => {
-				this.username = e.detail.value, this.errorMessage = "";
-			}}"
+        this.username = e.detail.value, this.errorMessage = "";
+      }}"
             @keydown="${this.handleKeyDown}">
             <vaadin-icon slot="prefix" .svg="${o.accountCircle}"></vaadin-icon>
           </vaadin-text-field>
@@ -104,17 +104,17 @@ e((() => {
             ` : ""}
       </div>
     `;
-		}
-	}, l([d()], w.prototype, "username", void 0), l([d()], w.prototype, "errorMessage", void 0), l([d()], w.prototype, "isLoading", void 0), w = l([u("copilot-impersonator")], w), T = {
-		header: "Impersonate User",
-		tag: c.IMPERSONATOR,
-		individual: !0,
-		toolbarOptions: {
-			allowedModesWithOrder: { common: 0 },
-			iconKey: "accountCircle"
-		}
-	}, globalThis.Vaadin.copilot.plugins.push({ init(e) {
-		e.addPanel(T);
-	} }), f.addPanel(T);
+    }
+  }, l([d()], w.prototype, "username", void 0), l([d()], w.prototype, "errorMessage", void 0), l([d()], w.prototype, "isLoading", void 0), w = l([u("copilot-impersonator")], w), T = {
+    header: "Impersonate User",
+    tag: c.IMPERSONATOR,
+    individual: !0,
+    toolbarOptions: {
+      allowedModesWithOrder: { common: 0 },
+      iconKey: "accountCircle"
+    }
+  }, globalThis.Vaadin.copilot.plugins.push({ init(e) {
+    e.addPanel(T);
+  } }), f.addPanel(T);
 }))();
 export { w as CopilotImpersonatorPanel };

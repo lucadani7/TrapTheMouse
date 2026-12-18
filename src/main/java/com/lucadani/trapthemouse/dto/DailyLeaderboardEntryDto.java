@@ -10,5 +10,4 @@ public record DailyLeaderboardEntryDto(
     @Nullable String avatarUrl,
     int movesCount,
     int dailyStreak,
-    @NonNull String league
-) {}
+    @NonNull String league) {}

@@ -11,16 +11,16 @@ import { r as O, t as k } from "./copilot-experimental-features-Q6gs4SqA.js";
 var A, j, M, N, P;
 //#endregion
 e((() => {
-	y(), a(), m(), O(), w(), n(), C(), g(), _(), r(), u(), E(), f(), A = window.Vaadin.devTools, j = "copilotExperimentalFeatures", M = class extends D {
-		constructor(...e) {
-			super(...e), this.toggledFeaturesThatAreRequiresServerRestart = [];
-		}
-		connectedCallback() {
-			super.connectedCallback(), this.classList.add("contents");
-		}
-		render() {
-			let e = h.featureFlags.find((e) => e.id === j);
-			return s`
+  y(), a(), m(), O(), w(), n(), C(), g(), _(), r(), u(), E(), f(), A = window.Vaadin.devTools, j = "copilotExperimentalFeatures", M = class extends D {
+    constructor(...e) {
+      super(...e), this.toggledFeaturesThatAreRequiresServerRestart = [];
+    }
+    connectedCallback() {
+      super.connectedCallback(), this.classList.add("contents");
+    }
+    render() {
+      let e = h.featureFlags.find((e) => e.id === j);
+      return s`
       <vaadin-tabsheet class="border-0" theme="no-padding">
         <vaadin-tabs slot="tabs">
           <vaadin-tab id="application-features-tab">Application</vaadin-tab>
@@ -39,12 +39,12 @@ e((() => {
         </div>
       </vaadin-tabsheet>
     `;
-		}
-		renderFeatureFlag(e) {
-			return this.renderFeatureRow({
-				id: e.id,
-				label: e.title,
-				description: s`
+    }
+    renderFeatureFlag(e) {
+      return this.renderFeatureRow({
+        id: e.id,
+        label: e.title,
+        description: s`
         <a
           class="flex gap-0.5 text-xs"
           href="${e.moreInfoLink}"
@@ -54,27 +54,27 @@ e((() => {
           >More info<vaadin-icon class="icon-sm" .svg="${o.arrowOutward}"></vaadin-icon
         ></a>
       `,
-				checked: e.enabled,
-				onChange: (t) => this.toggleFeatureFlag(t, e)
-			});
-		}
-		renderCopilotExperimentalFeatures() {
-			let e = h.userInfo?.copilotExperimentalFeatureFlag === !0;
-			return k.filter((e) => e.available()).sort((e, t) => e.name.localeCompare(t.name)).map((t) => this.renderFeatureRow({
-				id: t.id,
-				label: t.name,
-				description: s`
+        checked: e.enabled,
+        onChange: (t) => this.toggleFeatureFlag(t, e)
+      });
+    }
+    renderCopilotExperimentalFeatures() {
+      let e = h.userInfo?.copilotExperimentalFeatureFlag === !0;
+      return k.filter((e) => e.available()).sort((e, t) => e.name.localeCompare(t.name)).map((t) => this.renderFeatureRow({
+        id: t.id,
+        label: t.name,
+        description: s`
             <span class="text-xs text-secondary" id="${t.id}-desc"
               >${t.description}</span
             >
           `,
-				checked: S.isExperimentalFeatureEnabled(t),
-				disabled: !e,
-				onChange: (e) => this.toggleExperimentalFeatureFlag(e, t)
-			}));
-		}
-		renderFeatureRow(e) {
-			return s`
+        checked: S.isExperimentalFeatureEnabled(t),
+        disabled: !e,
+        onChange: (e) => this.toggleExperimentalFeatureFlag(e, t)
+      }));
+    }
+    renderFeatureRow(e) {
+      return s`
       <div class="flex gap-2 justify-between py-3.5">
         <div class="flex flex-col ${e.disabled ? "opacity-50" : ""}">
           <label id="${e.id}-label">${e.label}</label>
@@ -89,70 +89,70 @@ e((() => {
         </copilot-toggle-button>
       </div>
     `;
-		}
-		toggleFeatureFlag(e, n) {
-			let r = e.target.checked;
-			this.trackPanelEvent("use-feature", {
-				source: "toggle",
-				enabled: r,
-				id: n.id
-			}), A.frontendConnection ? (A.frontendConnection.send("setFeature", {
-				featureId: n.id,
-				enabled: r
-			}), n.requiresServerRestart && h.toggleServerRequiringFeatureFlag(n), T({
-				type: t.INFORMATION,
-				message: `“${n.title}” ${r ? "enabled" : "disabled"}`,
-				details: n.requiresServerRestart ? b() : void 0,
-				dismissId: `feature${n.id}${r ? "Enabled" : "Disabled"}`
-			}), n.id === j && h.userInfo && h.setUserInfo({
-				...h.userInfo,
-				copilotExperimentalFeatureFlag: r
-			})) : A.log("error", `Unable to toggle feature ${n.title}: No server connection available`);
-		}
-		toggleExperimentalFeatureFlag(e, t) {
-			let n = e.target.checked;
-			this.trackPanelEvent("use-experimental-feature", {
-				source: "toggle",
-				enabled: n,
-				id: t.id
-			});
-			let r = S.isExperimentalFeatureEnabled(t);
-			S.setExperimentalFeatureEnabled(t, n), t.requiresReload && n && !r && window.location.reload();
-		}
-	}, c([d()], M.prototype, "toggledFeaturesThatAreRequiresServerRestart", void 0), M = c([l("copilot-features-panel")], M), N = class extends p {
-		constructor(...e) {
-			super(...e), this.serverRestarting = !1;
-		}
-		createRenderRoot() {
-			return this;
-		}
-		render() {
-			if (h.serverRestartRequiringToggledFeatureFlags.length === 0 || !x()) return i;
-			let e = this.serverRestarting ? "Restarting..." : "Click to restart server";
-			return s`
+    }
+    toggleFeatureFlag(e, n) {
+      let r = e.target.checked;
+      this.trackPanelEvent("use-feature", {
+        source: "toggle",
+        enabled: r,
+        id: n.id
+      }), A.frontendConnection ? (A.frontendConnection.send("setFeature", {
+        featureId: n.id,
+        enabled: r
+      }), n.requiresServerRestart && h.toggleServerRequiringFeatureFlag(n), T({
+        type: t.INFORMATION,
+        message: `“${n.title}” ${r ? "enabled" : "disabled"}`,
+        details: n.requiresServerRestart ? b() : void 0,
+        dismissId: `feature${n.id}${r ? "Enabled" : "Disabled"}`
+      }), n.id === j && h.userInfo && h.setUserInfo({
+        ...h.userInfo,
+        copilotExperimentalFeatureFlag: r
+      })) : A.log("error", `Unable to toggle feature ${n.title}: No server connection available`);
+    }
+    toggleExperimentalFeatureFlag(e, t) {
+      let n = e.target.checked;
+      this.trackPanelEvent("use-experimental-feature", {
+        source: "toggle",
+        enabled: n,
+        id: t.id
+      });
+      let r = S.isExperimentalFeatureEnabled(t);
+      S.setExperimentalFeatureEnabled(t, n), t.requiresReload && n && !r && window.location.reload();
+    }
+  }, c([d()], M.prototype, "toggledFeaturesThatAreRequiresServerRestart", void 0), M = c([l("copilot-features-panel")], M), N = class extends p {
+    constructor(...e) {
+      super(...e), this.serverRestarting = !1;
+    }
+    createRenderRoot() {
+      return this;
+    }
+    render() {
+      if (h.serverRestartRequiringToggledFeatureFlags.length === 0 || !x()) return i;
+      let e = this.serverRestarting ? "Restarting..." : "Click to restart server";
+      return s`
       <vaadin-button
         aria-label="Restart server"
         ?disabled="${this.serverRestarting}"
         theme="icon tertiary"
         @click=${() => {
-				this.serverRestarting = !0, v();
-			}}>
+        this.serverRestarting = !0, v();
+      }}>
         <vaadin-icon .svg="${o.refresh}"></vaadin-icon>
         <vaadin-tooltip slot="tooltip" text=${e}></vaadin-tooltip>
       </vaadin-button>
     `;
-		}
-	}, c([d()], N.prototype, "serverRestarting", void 0), N = c([l("copilot-features-actions")], N), P = {
-		header: "Features",
-		tag: "copilot-features-panel",
-		helpUrl: "https://vaadin.com/docs/latest/flow/configuration/feature-flags",
-		actionsTag: "copilot-features-actions",
-		toolbarOptions: {
-			allowedModesWithOrder: { common: 0 },
-			iconKey: "listAlt"
-		}
-	}, window.Vaadin.copilot.plugins.push({ init(e) {
-		e.addPanel(P);
-	} });
+    }
+  }, c([d()], N.prototype, "serverRestarting", void 0), N = c([l("copilot-features-actions")], N), P = {
+    header: "Features",
+    tag: "copilot-features-panel",
+    helpUrl: "https://vaadin.com/docs/latest/flow/configuration/feature-flags",
+    actionsTag: "copilot-features-actions",
+    toolbarOptions: {
+      allowedModesWithOrder: { common: 0 },
+      iconKey: "listAlt"
+    }
+  }, window.Vaadin.copilot.plugins.push({ init(e) {
+    e.addPanel(P);
+  } });
 }))();
 export { N as CopilotFeaturesActions, M as CopilotFeaturesPanel };

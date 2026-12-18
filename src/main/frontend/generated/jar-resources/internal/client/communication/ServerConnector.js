@@ -135,7 +135,7 @@ export class ServerConnector {
      *          element (instead of requestedId)
      * @param id - id of requested element
      */
-    sendExistingElementWithIdAttachToServer(parent, requestedId, assignedId, 
+    sendExistingElementWithIdAttachToServer(parent, requestedId, assignedId,
     // Java takes a String, and the binding layer reaches this with a null id for
     // an indices-path address, so the null is carried through as Java carries it.
     id) {

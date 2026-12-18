@@ -1,7 +1,7 @@
 package com.lucadani.trapthemouse.dto;
 
-import org.jspecify.annotations.Nullable;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 public record UserStatsDto(
     String userId,
@@ -16,5 +16,4 @@ public record UserStatsDto(
     int pvpWins,
     int pvpPlayed,
     String league,
-    List<DifficultyStatDto> byDifficulty
-) {}
+    List<DifficultyStatDto> byDifficulty) {}

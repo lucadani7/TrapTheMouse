@@ -10,51 +10,51 @@ import { n as F, r as I } from "./copilot-notification-DGCJSVaA.js";
 import { n as L, t as R } from "./base-panel-XWEQd25F.js";
 //#region frontend/copilot/plugins/copilot-vaadin-versions/vaadin-version-request.ts
 function z() {
-	C.setVaadinVersionState({ loading: !0 }), n(`${h}get-new-vaadin-versions`, { includePreReleases: N.getNewVersionPreReleasesVisible() }, (e) => {
-		let t = e.data;
-		if (t.error) {
-			C.setVaadinVersionState({
-				loading: !1,
-				errorMessage: t.error.message,
-				hasError: !0,
-				versions: []
-			});
-			return;
-		}
-		if (!t.newVersions) return;
-		let n = JSON.parse(t.newVersions);
-		C.setVaadinVersionState({
-			versions: n,
-			loading: !1,
-			hasError: !1
-		});
-	});
+  C.setVaadinVersionState({ loading: !0 }), n(`${h}get-new-vaadin-versions`, { includePreReleases: N.getNewVersionPreReleasesVisible() }, (e) => {
+    let t = e.data;
+    if (t.error) {
+      C.setVaadinVersionState({
+        loading: !1,
+        errorMessage: t.error.message,
+        hasError: !0,
+        versions: []
+      });
+      return;
+    }
+    if (!t.newVersions) return;
+    let n = JSON.parse(t.newVersions);
+    C.setVaadinVersionState({
+      versions: n,
+      loading: !1,
+      hasError: !1
+    });
+  });
 }
 var B = e((() => {
-	r(), m(), P(), w(), a(), t(() => N.getNewVersionPreReleasesVisible(), () => {
-		z();
-	}, { fireImmediately: !0 });
+  r(), m(), P(), w(), a(), t(() => N.getNewVersionPreReleasesVisible(), () => {
+    z();
+  }, { fireImmediately: !0 });
 })), V, H, U;
 //#endregion
 e((() => {
-	S(), c(), d(), L(), w(), v(), l(), P(), r(), m(), F(), E(), B(), j(), O(), i(), b(), V = class extends R {
-		constructor(...e) {
-			super(...e), this.renderIcon = (e) => e.name === "Flow" ? f.flow : e.name === "Hilla" ? f.hilla : e.name === "Web Components" || e.name === "Flow Components" ? f.uiComponents : e.name === "TestBench" ? f.checklist : e.name.indexOf("MPR") === -1 ? e.name.indexOf("AppSec") === -1 ? e.name.indexOf("Collaboration") === -1 ? e.name === "Copilot" || e.name === "CoPilot" ? f.copilot : e.name.indexOf("Kubernetes") === -1 ? e.name.indexOf("Observability") === -1 ? e.name.indexOf("SSO") === -1 ? e.name.indexOf("Modernization") === -1 ? f.code : f.rocketLaunch : f.login : f.visibility : f.kubernetes : f.group : f.verifiedUser : f.playCircle;
-		}
-		render() {
-			return p`
+  S(), c(), d(), L(), w(), v(), l(), P(), r(), m(), F(), E(), B(), j(), O(), i(), b(), V = class extends R {
+    constructor(...e) {
+      super(...e), this.renderIcon = (e) => e.name === "Flow" ? f.flow : e.name === "Hilla" ? f.hilla : e.name === "Web Components" || e.name === "Flow Components" ? f.uiComponents : e.name === "TestBench" ? f.checklist : e.name.indexOf("MPR") === -1 ? e.name.indexOf("AppSec") === -1 ? e.name.indexOf("Collaboration") === -1 ? e.name === "Copilot" || e.name === "CoPilot" ? f.copilot : e.name.indexOf("Kubernetes") === -1 ? e.name.indexOf("Observability") === -1 ? e.name.indexOf("SSO") === -1 ? e.name.indexOf("Modernization") === -1 ? f.code : f.rocketLaunch : f.login : f.visibility : f.kubernetes : f.group : f.verifiedUser : f.playCircle;
+    }
+    render() {
+      return p`
       <ul class="list-none m-0 pb-2.5 px-2">
         ${this.renderContent()}
       </ul>
     `;
-		}
-		renderContent() {
-			return C.newVaadinVersionState === void 0 || C.newVaadinVersionState.loading ? T("loading", "Versions are loading...") : C.newVaadinVersionState.hasError ? T("error", C.newVaadinVersionState.errorMessage ?? "Unable to display new versions") : !C.newVaadinVersionState.versions || C.newVaadinVersionState.versions.length === 0 ? T("success", "Vaadin version is up to date") : p`
+    }
+    renderContent() {
+      return C.newVaadinVersionState === void 0 || C.newVaadinVersionState.loading ? T("loading", "Versions are loading...") : C.newVaadinVersionState.hasError ? T("error", C.newVaadinVersionState.errorMessage ?? "Unable to display new versions") : !C.newVaadinVersionState.versions || C.newVaadinVersionState.versions.length === 0 ? T("success", "Vaadin version is up to date") : p`
       ${C.newVaadinVersionState.versions.map((e, t) => this.renderNewVersionItem(e, t === 0))}
     `;
-		}
-		renderNewVersionItem(e, t) {
-			return p`
+    }
+    renderNewVersionItem(e, t) {
+      return p`
       <li>
         <vaadin-details ?opened="${t}">
           <vaadin-details-summary class="relative" slot="summary">
@@ -70,8 +70,8 @@ e((() => {
                 theme="icon tertiary"
                 ?disabled="${this.updateClickedVersion !== void 0}"
                 @click="${(t) => {
-				t.stopPropagation(), this.sendUpdateRequest(e.version, e.preRelease);
-			}}">
+        t.stopPropagation(), this.sendUpdateRequest(e.version, e.preRelease);
+      }}">
                 <vaadin-icon
                   class="${this.updateClickedVersion === e.version ? "animate-spin" : ""}"
                   .svg="${this.updateClickedVersion === e.version ? f.progressActivity : f.upgrade}"></vaadin-icon>
@@ -91,54 +91,54 @@ e((() => {
         </vaadin-details>
       </li>
     `;
-		}
-		sendUpdateRequest(e, t) {
-			o("use-vaadin-versions", {
-				source: "updateVersion",
-				preRelease: t
-			}), this.updateClickedVersion = e;
-			let r = {
-				newVersion: e,
-				preRelease: t
-			};
-			n(`${h}update-vaadin-version`, r, (e) => {
-				this.updateClickedVersion = void 0;
-				let t = !D(e.data, r);
-				if (t) {
-					let e = "Please restart the server";
-					M() && (e = "Server will be restarted by the IDE plugin", A()), I({
-						message: "Version updated",
-						type: s.INFORMATION,
-						details: e
-					});
-				}
-				return t;
-			}).catch((e) => {
-				k("Error updating version", e);
-			});
-		}
-	}, g([y()], V.prototype, "updateClickedVersion", void 0), V = g([_("copilot-vaadin-versions")], V), H = class extends x {
-		createRenderRoot() {
-			return this;
-		}
-		render() {
-			let e = N.getNewVersionPreReleasesVisible();
-			return p`<vaadin-button
+    }
+    sendUpdateRequest(e, t) {
+      o("use-vaadin-versions", {
+        source: "updateVersion",
+        preRelease: t
+      }), this.updateClickedVersion = e;
+      let r = {
+        newVersion: e,
+        preRelease: t
+      };
+      n(`${h}update-vaadin-version`, r, (e) => {
+        this.updateClickedVersion = void 0;
+        let t = !D(e.data, r);
+        if (t) {
+          let e = "Please restart the server";
+          M() && (e = "Server will be restarted by the IDE plugin", A()), I({
+            message: "Version updated",
+            type: s.INFORMATION,
+            details: e
+          });
+        }
+        return t;
+      }).catch((e) => {
+        k("Error updating version", e);
+      });
+    }
+  }, g([y()], V.prototype, "updateClickedVersion", void 0), V = g([_("copilot-vaadin-versions")], V), H = class extends x {
+    createRenderRoot() {
+      return this;
+    }
+    render() {
+      let e = N.getNewVersionPreReleasesVisible();
+      return p`<vaadin-button
       aria-pressed="${e}"
       theme="tertiary"
       @click="${(e) => {
-				e.stopPropagation(), o("use-vaadin-versions", { source: "togglePrereleases" }), N.setNewVersionPreReleasesVisible(!N.getNewVersionPreReleasesVisible());
-			}}">
+        e.stopPropagation(), o("use-vaadin-versions", { source: "togglePrereleases" }), N.setNewVersionPreReleasesVisible(!N.getNewVersionPreReleasesVisible());
+      }}">
       <vaadin-icon slot="prefix" .svg="${e ? f.visibility : f.visibilityOff}"></vaadin-icon>
       Prereleases
     </vaadin-button>`;
-		}
-	}, H = g([_("copilot-vaadin-versions-actions")], H), U = {
-		header: "Vaadin Versions",
-		tag: "copilot-vaadin-versions",
-		actionsTag: "copilot-vaadin-versions-actions"
-	}, window.Vaadin.copilot.plugins.push({ init(e) {
-		e.addPanel(U);
-	} });
+    }
+  }, H = g([_("copilot-vaadin-versions-actions")], H), U = {
+    header: "Vaadin Versions",
+    tag: "copilot-vaadin-versions",
+    actionsTag: "copilot-vaadin-versions-actions"
+  }, window.Vaadin.copilot.plugins.push({ init(e) {
+    e.addPanel(U);
+  } });
 }))();
 export { V as CopilotVaadinVersions, H as CopilotVersionCheckerActions, U as versionCheckerPanel };

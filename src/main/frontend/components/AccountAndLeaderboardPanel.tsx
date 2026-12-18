@@ -1,3 +1,4 @@
+import { getLeagueBadgeStyle } from './lobbyStyles';
 import forfeit1953Img from '../assets/forfeit-1953.png';
 import React, { useState } from 'react';
 import { SignInButton, UserButton, useUser } from '@clerk/react';
@@ -23,22 +24,6 @@ interface AccountAndLeaderboardPanelProps {
   cloudStats: UserStatsDto | null;
   leaderboard: LeaderboardEntryDto[];
   onConfirmDiscardGuest: () => void;
-}
-
-function getLeagueBadgeStyle(league?: string): string {
-  if (league && league.startsWith('1953 DMZ')) {
-    return 'border-rose-500/80 bg-rose-600/30 text-rose-200 shadow-md shadow-rose-600/20 animate-pulse';
-  }
-  switch (league) {
-    case 'Master Trapper':
-      return 'border-rose-400/50 bg-rose-500/20 text-rose-200';
-    case 'Gold':
-      return 'border-amber-400/50 bg-amber-500/20 text-amber-200';
-    case 'Silver':
-      return 'border-slate-300/40 bg-slate-400/15 text-slate-200';
-    default:
-      return 'border-orange-500/35 bg-orange-500/15 text-orange-200';
-  }
 }
 
 export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProps> = ({
@@ -78,13 +63,13 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                   Guest Mode
                 </span>
                 <span className="text-sm font-bold text-white">
-                  Sign in to save progress & join the Global Leaderboard
+                  Sign in to join the Global Leaderboard
                 </span>
               </div>
               <p className="flex items-center gap-1.5 text-xs text-slate-400">
                 <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-400" />
                 <span>
-                  Guest progress is stored locally in this browser only and will <strong className="text-slate-200">not</strong> carry over when you create or sign into an account.
+                  Signing in <strong className="text-amber-200">permanently deletes</strong> guest progress in this browser.
                 </span>
               </p>
             </div>
@@ -97,7 +82,7 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                   className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:bg-slate-200 cursor-pointer"
                 >
                   <LogIn className="h-4 w-4" />
-                  Continue with Google / Facebook / Discord
+                  Choose sign-in method
                 </button>
               ) : (
                 <SignInButton mode="modal">
@@ -106,7 +91,7 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                     className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:bg-slate-200 cursor-pointer"
                   >
                     <LogIn className="h-4 w-4" />
-                    Continue with Google / Facebook / Discord
+                    Choose sign-in method
                   </button>
                 </SignInButton>
               )}
@@ -141,7 +126,7 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                       )}`}
                     >
                       <Award className="h-2.5 w-2.5" />
-                      {cloudStats?.league ?? 'Bronze'}
+                      {cloudStats?.league ?? 'League unavailable'}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                       <Sparkles className="h-2.5 w-2.5" />
@@ -195,28 +180,19 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                       <AlertTriangle className="h-3 w-3" />
-                      1953 DMZ Exile Active
+                      1953 DMZ
                     </span>
-                    <span
-                      title="Comrade! Desertion from the front line will not be tolerated in the slightest!"
-                      className="font-bold text-rose-300"
-                    >
-                      동무! 전선 이탈은 추호도 용서치 않는다! (3:0 몰수패)
-                    </span>
+                    <span className="font-bold text-rose-300">Forfeit • 3–0 loss • −1,953 PvP points</span>
                   </div>
 
                   <p className="leading-relaxed text-slate-300">
-                    You deserted an active Multiplayer Best-of-3 match and were banished to the{' '}
-                    <strong className="text-rose-300">1953 DMZ</strong>. Honorable defeats in the DMZ will{' '}
-                    <strong className="text-white">never</strong> drop you further below your current sentence. Practice in{' '}
-                    <strong className="text-emerald-300">Player vs AI</strong>, then win Multiplayer matches to climb back to{' '}
-                    <strong className="text-amber-300">0 pts</strong> and clear this poster!
+                    You can still play every mode. Win multiplayer matches to reach zero and clear the badge.
                   </p>
 
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[11px] font-semibold">
-                      <span className="text-rose-300">Sentence Remaining: {debtRemaining} pts</span>
-                      <span className="text-slate-400">{redemptionPercent}% Redeemed toward 0 pts</span>
+                      <span className="text-rose-300">{debtRemaining} points to zero</span>
+                      <span className="text-slate-400">{redemptionPercent}% recovered</span>
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900 border border-rose-500/30">
                       <div
@@ -229,14 +205,11 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                   {showDeclassified1953 && (
                     <div className="rounded-xl border border-amber-400/30 bg-amber-950/35 p-2.5 text-[11px] leading-relaxed text-amber-100/90 space-y-1">
                       <div className="font-extrabold uppercase tracking-wider text-amber-300">
-                        Case File #1953-07-27 — The Panmunjom Armistice Protocol
+                        Why 1,953 points?
                       </div>
                       <p>
-                        <strong>Why -1953?</strong> On July 27, 1953, the Korean Armistice Agreement established the{' '}
-                        <strong>Korean Demilitarized Zone (DMZ)</strong>. In <em>Trap the Mouse</em> Multiplayer, normal defeats stop at{' '}
-                        <strong>0 pts</strong>, while deserting a live match revokes zero-floor protection and deducts{' '}
-                        <strong>-1953 pts</strong>. Defeating higher-ranked players while exiled grants{' '}
-                        <strong>1.25× to 3.0× Redemption Bonus points</strong>!
+                        The penalty refers to the Korean Armistice signed on July 27, 1953.
+                        Ordinary losses stop at zero. Forfeits can take you below it.
                       </p>
                     </div>
                   )}
@@ -253,6 +226,7 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
             <button
               type="button"
               onClick={() => setShowGuestWarningModal(false)}
+              aria-label="Close and keep guest progress"
               className="absolute right-4 top-4 rounded-xl p-1.5 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
@@ -263,7 +237,7 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xl font-extrabold text-white">Guest Progress Will Be Discarded</h3>
+              <h3 className="text-xl font-extrabold text-white">Discard guest progress?</h3>
               <p className="text-sm leading-relaxed text-slate-300">
                 You currently have{' '}
                 <strong className="text-white">
@@ -276,7 +250,8 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                 played as a Guest.
               </p>
               <p className="text-xs leading-relaxed text-slate-400">
-                To keep the Global Leaderboard fair, local Guest progress is wiped when you sign in and will not transfer to your new account.
+                Choosing <strong className="text-amber-200">Discard Guest &amp; Sign In</strong> permanently deletes
+                your guest records now. They won’t transfer to your account, and cancelling sign-in won’t restore them.
               </p>
             </div>
 

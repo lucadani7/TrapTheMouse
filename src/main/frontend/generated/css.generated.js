@@ -9,7 +9,7 @@ let needsReloadOnChanges = false;
   export const applyCss = (target) => {
     const removers = [];
     if (target !== document) {
-      
+
       webcomponentGlobalCssInjector((css) => {
         removers.push(injectGlobalCss(css, '', target));
         if(fontFaceRegex.test(css)) {
@@ -49,4 +49,3 @@ if (import.meta.hot) {
     document.dispatchEvent(new CustomEvent('vaadin-theme-updated', { detail: update }));
   });
 }
-

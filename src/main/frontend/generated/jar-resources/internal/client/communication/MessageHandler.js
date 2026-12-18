@@ -368,7 +368,7 @@ export class MessageHandler {
                 Console.error(e);
             }
         }
-        Reactive.addPostFlushListener(() => 
+        Reactive.addPostFlushListener(() =>
         // Through the tracking scheduler, as Scheduler.get().scheduleDeferred is,
         // so the pending callbacks keep the application active.
         getScheduler().scheduleDeferred(() => updatedNodes.forEach((node) => this.#afterServerUpdates(node))));

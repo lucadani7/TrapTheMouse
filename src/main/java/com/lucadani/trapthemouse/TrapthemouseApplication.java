@@ -8,8 +8,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class TrapthemouseApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(TrapthemouseApplication.class, args);
-    }
-
+  public static void main(String[] args) {
+    SpringApplication.run(TrapthemouseApplication.class, args);
+  }
 }

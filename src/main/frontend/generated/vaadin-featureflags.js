@@ -15,9 +15,9 @@ window.Vaadin.featureFlags.fullstackSignals = false;
 window.Vaadin.featureFlags.layoutComponentImprovements = false;
 window.Vaadin.featureFlags.defaultAutoResponsiveFormLayout = false;
 };
-if (window.Vaadin.featureFlagsUpdaters) { 
+if (window.Vaadin.featureFlagsUpdaters) {
 const activator = (id) => window.Vaadin.featureFlags[id] = true;
 window.Vaadin.featureFlagsUpdaters.forEach(updater => updater(activator));
 delete window.Vaadin.featureFlagsUpdaters;
-} 
+}
 export {};

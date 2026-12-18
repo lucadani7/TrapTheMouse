@@ -7,35 +7,37 @@ import com.lucadani.trapthemouse.security.AuthenticatedPlayerContext;
 import com.lucadani.trapthemouse.service.PlayerStatsService;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.hilla.BrowserCallable;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
-
 import java.util.List;
 import java.util.Optional;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @BrowserCallable
 @AnonymousAllowed
 public class PlayerStatsEndpoint {
 
-    private final PlayerStatsService statsService;
+  private final PlayerStatsService statsService;
 
-    public PlayerStatsEndpoint(PlayerStatsService statsService) {
-        this.statsService = statsService;
-    }
+  public PlayerStatsEndpoint(PlayerStatsService statsService) {
+    this.statsService = statsService;
+  }
 
-    @Nullable
-    public UserStatsDto getMyAccountStats(@Nullable String displayName, @Nullable String avatarUrl) {
-        Optional<AuthenticatedPlayerContext.ClerkUserInfo> current = AuthenticatedPlayerContext.currentUser();
-        return current.map(user -> statsService.getOrCreateProfile(user, displayName, avatarUrl)).orElse(null);
-    }
+  @Nullable
+  public UserStatsDto getMyAccountStats(@Nullable String displayName, @Nullable String avatarUrl) {
+    Optional<AuthenticatedPlayerContext.ClerkUserInfo> current =
+        AuthenticatedPlayerContext.currentUser();
+    return current
+        .map(user -> statsService.getOrCreateProfile(user, displayName, avatarUrl))
+        .orElse(null);
+  }
 
-    @NonNull
-    public List<@NonNull LeaderboardEntryDto> getGlobalLeaderboard() {
-        return statsService.getTopLeaderboard(10);
-    }
+  @NonNull
+  public List<@NonNull LeaderboardEntryDto> getGlobalLeaderboard() {
+    return statsService.getTopLeaderboard(10);
+  }
 
-    @NonNull
-    public List<@NonNull DailyLeaderboardEntryDto> getDailyPuzzleLeaderboard() {
-        return statsService.getTodayDailyLeaderboard(10);
-    }
+  @NonNull
+  public List<@NonNull DailyLeaderboardEntryDto> getDailyPuzzleLeaderboard() {
+    return statsService.getTodayDailyLeaderboard(10);
+  }
 }

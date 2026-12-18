@@ -1,5 +1,5 @@
 import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,property as i,state as a}from"lit/decorators.js";function o(e,t,n,r){var i=arguments.length,a=i<3?t:r===null?r=Object.getOwnPropertyDescriptor(t,n):r,o;if(typeof Reflect==`object`&&typeof Reflect.decorate==`function`)a=Reflect.decorate(e,t,n,r);else for(var s=e.length-1;s>=0;s--)(o=e[s])&&(a=(i<3?o(a):i>3?o(t,n,a):o(t,n))||a);return i>3&&a&&Object.defineProperty(t,n,a),a}var s=class extends HTMLElement{#e;#t;#n;#r;#i;#a;constructor(){super(),this.#e=null,this.#n=!1,this.#r=null,this.#i=null,this.#a=null,this.#t=this.attachShadow({mode:`closed`}),this.render(),this.setupProtection()}static get observedAttributes(){return[`expired`,`start-failure`,`license-download`,`product`]}get isEnterprise(){return this.#a===`vaadin-ee`}render(){this.#t.innerHTML=`
-    
+
       <style>
         :host {
           position: fixed;
@@ -13,10 +13,10 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
           visibility: visible !important;
           opacity: 1 !important;
           clip-path: none !important;
-          text-indent: 0 !important;          
-          background-color: rgba(0, 0, 0, 0.5);          
+          text-indent: 0 !important;
+          background-color: rgba(0, 0, 0, 0.5);
         }
-        
+
         .container {
           background: white;
           border-radius: 0.5rem;
@@ -31,18 +31,18 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
           max-width: 32rem;
           padding: 1.5rem 1.5rem 1rem 1.5rem;
         }
-        
+
         h2 {
           color: #0d1219;
           font-size: 1.5rem;
           line-height: 1.2;
           margin: 0 0 1rem 0;
         }
-        
+
         p {
           margin: 0;
         }
-        
+
         span.badge {
           background: #F1F5FB;
           border-radius: 4px;
@@ -52,17 +52,17 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
           line-height: 1.7;
           padding: 0 6px 0 4px;
         }
-        
+
         span.badge svg {
           vertical-align: sub;
         }
-        
+
         p:has(+ ul) {
           color: #0d1219;
           font-weight: 600;
           margin-top: 1.25rem;
         }
-        
+
         ul {
           display: flex;
           flex-direction: column;
@@ -71,7 +71,7 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
           margin: 0.5rem 0 1.5rem 0;
           padding: 0;
         }
-        
+
         ul li {
           display: flex;
           gap: 0.5rem;
@@ -80,18 +80,18 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
         ul li svg {
           flex-shrink: 0;
         }
-        
+
         ul li span:first-of-type {
           color: #0d1219;
           font-weight: 600;
         }
-        
+
         hr {
           border-color: rgb(224, 233, 244);
           border-top: 0;
           margin: 1.5rem 0 0.75rem 0;
         }
-        
+
         button {
           align-items: center;
           background: #F1F5FB;
@@ -108,33 +108,33 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
           padding: 0;
           width: 100%;
         }
-        
+
         button.primary {
           background: #0368DE;
           color: white;
           flex-direction: column;
           height: 4.5rem;
         }
-        
+
         button.primary span + span {
           font-size: 0.8125rem;
           font-weight: normal;
         }
-        
+
         button.primary + button.secondary {
           margin-top: 0.5rem;
         }
-        
+
         hr + p {
           font-size: 0.8125rem;
           line-height: 1.7;
           text-align: center;
         }
-        
+
         a {
           color: #0368DE;
         }
-        
+
         .error {
           background: #ffedee;
           border-radius: 0.75rem;
@@ -144,19 +144,19 @@ import{LitElement as e,css as t,html as n}from"lit";import{customElement as r,pr
           margin-top: 1.5rem;
           padding: 1rem 1.5rem;
         }
-        
+
         .error h3 {
           color: #0d1219;
           font-size: inherit;
           line-height: inherit;
           margin: 0;
         }
-        
+
         .error a {
           font-weight: 600;
         }
       </style>
-     
+
     <div class='container'>
       ${this.#n?`
         <h2>Trial expired</h2>

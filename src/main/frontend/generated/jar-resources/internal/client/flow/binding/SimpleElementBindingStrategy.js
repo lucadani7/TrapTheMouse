@@ -1121,7 +1121,7 @@ function updateAttributeValue(configuration, element, attribute, value) {
         // port, so the JavaScript type is inspected directly.
     }
     else if (typeof value === 'object' && !Array.isArray(value)) {
-        assert(NodeProperties.URI_ATTRIBUTE in value, 
+        assert(NodeProperties.URI_ATTRIBUTE in value,
         // The "recieved" typo is carried over from the Java assert message.
         `Implementation error: JsonObject is recieved as an attribute value for '${attribute}' but it has no ${NodeProperties.URI_ATTRIBUTE} key`);
         const uri = value[NodeProperties.URI_ATTRIBUTE];
