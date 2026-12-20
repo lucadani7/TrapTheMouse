@@ -3,11 +3,14 @@ ENV_FILE := .local-db.env
 DB_NAME := trapthemouse
 PROJECT_DIR := $(CURDIR)
 
+# Exports the variables from .env (Clerk issuer for the backend) and .local-db.env (database).
+# Spring Boot does not read .env by itself, so without this the Clerk token is never validated
+# and every player is treated as a guest.
 define LOAD_ENV
-	set -a && [ -f "$(ENV_FILE)" ] && . "./$(ENV_FILE)" && set +a
+	set -a && { [ ! -f ".env" ] || . "./.env"; } && [ -f "$(ENV_FILE)" ] && . "./$(ENV_FILE)" && set +a
 endef
 
-.PHONY: help db-init db-up db-down db-reset db-status kill-vite run test test-quick format check
+.PHONY: help db-init db-up db-down db-reset db-status kill-vite run stop restart test test-quick format check
 
 help:
 	@echo "Targets:"
@@ -18,6 +21,8 @@ help:
 	@echo "  make db-status   - Show Flyway schema history"
 	@echo "  make kill-vite   - Stop stray Vite dev server processes for this project"
 	@echo "  make run         - Start DB, clean Vite lock, and run Spring Boot"
+	@echo "  make stop        - Stop the app listening on port 8080 (and stray Vite processes)"
+	@echo "  make restart     - Stop the app, then start it again (make run)"
 	@echo "  make test        - Run Maven test suite with clean (Testcontainers)"
 	@echo "  make test-quick  - Run tests without clean (safe while the app is running)"
 	@echo "  make format      - Apply Spotless formatting"
@@ -73,3 +78,24 @@ format:
 
 check:
 	mvn spotless:check test
+
+# Stops whatever listens on PORT (default 8080), asks politely first, then forces it.
+PORT ?= 8080
+stop: kill-vite
+	@pids=$$(lsof -ti tcp:$(PORT) -sTCP:LISTEN 2>/dev/null || true); \
+	if [ -n "$$pids" ]; then \
+		echo "Stopping app on port $(PORT) (pid $$pids)"; \
+		kill $$pids 2>/dev/null || true; \
+		for i in 1 2 3 4 5 6 7 8 9 10; do \
+			sleep 1; \
+			still=$$(lsof -ti tcp:$(PORT) -sTCP:LISTEN 2>/dev/null || true); \
+			[ -z "$$still" ] && break; \
+		done; \
+		still=$$(lsof -ti tcp:$(PORT) -sTCP:LISTEN 2>/dev/null || true); \
+		if [ -n "$$still" ]; then echo "Force-killing $$still"; kill -9 $$still 2>/dev/null || true; fi; \
+	else \
+		echo "Nothing is listening on port $(PORT)."; \
+	fi
+
+restart: stop
+	@$(MAKE) run

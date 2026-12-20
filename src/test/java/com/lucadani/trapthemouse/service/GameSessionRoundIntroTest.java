@@ -91,6 +91,10 @@ class GameSessionRoundIntroTest {
       assertEquals(3, dto.roundNumber());
       assertNotNull(dto.round3DiceSummary());
       assertTrue(session.isInRoundIntro());
+      assertEquals(GameSession.DICE_INTRO_SECONDS, dto.roundIntroSeconds());
+      assertTrue(
+          dto.turnDeadlineEpochMs()
+              >= dto.roundIntroEndsAtEpochMs() + GameSession.MULTIPLAYER_TURN_SECONDS * 1000L - 50);
     }
   }
 

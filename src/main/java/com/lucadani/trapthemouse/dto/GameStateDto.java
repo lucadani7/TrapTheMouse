@@ -43,7 +43,9 @@ public record GameStateDto(
     int dailyStreakCount,
     @Nullable Long roundIntroEndsAtEpochMs,
     int roundIntroSeconds,
-    @Nullable DiceDuelDto diceDuel) {
+    @Nullable DiceDuelDto diceDuel,
+    boolean player1Ranked,
+    boolean player2Ranked) {
   public static GameStateDto from(
       String gameId,
       GameMode mode,
@@ -76,7 +78,9 @@ public record GameStateDto(
       int dailyStreakCount,
       @Nullable Long roundIntroEndsAtEpochMs,
       int roundIntroSeconds,
-      @Nullable DiceDuelDto diceDuel) {
+      @Nullable DiceDuelDto diceDuel,
+      boolean player1Ranked,
+      boolean player2Ranked) {
     List<CellDto> cellDtos =
         board.getGrid().stream()
             .map(c -> new CellDto(c.coord().row(), c.coord().col(), c.value()))
@@ -115,6 +119,8 @@ public record GameStateDto(
         dailyStreakCount,
         roundIntroEndsAtEpochMs,
         roundIntroSeconds,
-        diceDuel);
+        diceDuel,
+        player1Ranked,
+        player2Ranked);
   }
 }

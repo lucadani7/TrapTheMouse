@@ -22,6 +22,9 @@ public class GameSession {
   /** Pause before rounds 2 and 3, so players can see their new role before the clocks start. */
   public static final int ROUND_INTRO_SECONDS = 4;
 
+  /** Longer pause for round 3, so players can follow the Dice Duel. */
+  public static final int DICE_INTRO_SECONDS = 7;
+
   private final String gameId;
   private final GameMode mode;
   private final Difficulty difficulty;
@@ -55,6 +58,7 @@ public class GameSession {
   private String round3DiceSummary;
   private DiceDuelDto diceDuel;
   private Long roundIntroEndsAtEpochMs;
+  private int roundIntroSeconds = ROUND_INTRO_SECONDS;
   private int dailyAiReward = 0;
   private int dailyDmzPardonDelta = 0;
   private int dailyStreakCount = 0;
@@ -232,7 +236,8 @@ public class GameSession {
    * Moves are rejected during the pause and both clocks start only once it has ended.
    */
   private void startRoundIntro() {
-    long introMs = ROUND_INTRO_SECONDS * 1000L;
+    this.roundIntroSeconds = diceDuel != null ? DICE_INTRO_SECONDS : ROUND_INTRO_SECONDS;
+    long introMs = roundIntroSeconds * 1000L;
     this.roundIntroEndsAtEpochMs = System.currentTimeMillis() + introMs;
     startMatchTimers(introMs);
   }
@@ -354,8 +359,10 @@ public class GameSession {
         dailyDmzPardonDelta,
         dailyStreakCount,
         roundIntroEndsAtEpochMs,
-        ROUND_INTRO_SECONDS,
-        diceDuel);
+        roundIntroSeconds,
+        diceDuel,
+        player1Account != null,
+        player2Account != null);
   }
 
   public void emitCurrentState() {

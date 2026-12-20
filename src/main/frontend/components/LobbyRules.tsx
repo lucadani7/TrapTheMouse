@@ -244,7 +244,7 @@ export function LobbyRules({ status, league }: { status: DailyPuzzleStatusDto | 
             </li>
             <li>
               <strong>A short pause before rounds 2 and 3.</strong> You get about 4 seconds to see
-              your new role (and the Dice Duel result). Both clocks are stopped and moves are
+              your new role, and 7 seconds before the Dice Duel round so you can follow the roll. Both clocks are stopped and moves are
               blocked during the pause, so you never lose time reading it.
             </li>
           </ul>

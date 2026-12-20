@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Dices, Swords } from 'lucide-react';
 import type GameStateDto from 'Frontend/generated/com/lucadani/trapthemouse/dto/GameStateDto';
+import { soundEngine } from '../utils/soundEffects';
 import PlayerRole from 'Frontend/generated/com/lucadani/trapthemouse/domain/PlayerRole';
 
 /** How long the dice tumble before the result is revealed. */
-const ROLL_MS = 1600;
+const ROLL_MS = 2500;
 
 const PIPS: Record<number, number[]> = {
   1: [4],
@@ -22,14 +23,14 @@ const Die: React.FC<{ value: number; rolling: boolean; won?: boolean }> = ({
 }) => (
   <div
     aria-label={rolling ? 'rolling' : `die showing ${value}`}
-    className={`grid h-14 w-14 grid-cols-3 grid-rows-3 gap-1 rounded-xl border-2 bg-slate-50 p-2 shadow-lg transition-colors ${
+    className={`grid h-11 w-11 grid-cols-3 grid-rows-3 gap-0.5 rounded-lg border-2 bg-slate-50 p-1.5 shadow-lg sm:h-14 sm:w-14 sm:gap-1 sm:rounded-xl sm:p-2 transition-colors ${
       rolling ? 'animate-bounce border-slate-300' : won ? 'border-amber-400' : 'border-slate-400'
     }`}
   >
     {Array.from({ length: 9 }, (_, i) => (
       <span
         key={i}
-        className={`m-auto h-2.5 w-2.5 rounded-full ${
+        className={`m-auto h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5 ${
           PIPS[value]?.includes(i) ? 'bg-slate-900' : 'bg-transparent'
         }`}
       />
@@ -55,6 +56,18 @@ export const RoundIntroOverlay: React.FC<Props> = ({ state, playerId, myRole, no
   const [startedAt] = useState(() => Date.now());
 
   const rolling = Boolean(duel) && nowMs - startedAt < ROLL_MS;
+
+  useEffect(() => {
+    if (duel) soundEngine.playDiceRoll();
+    else soundEngine.playRoundStart();
+    // Once per overlay: the parent remounts it for every round.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (duel && !rolling) soundEngine.playRoundStart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rolling]);
 
   useEffect(() => {
     if (!rolling) return;
@@ -113,7 +126,7 @@ export const RoundIntroOverlay: React.FC<Props> = ({ state, playerId, myRole, no
               ].map((side, idx) => (
                 <div
                   key={side.label}
-                  className={`space-y-2 rounded-2xl border p-3 ${
+                  className={`space-y-2 rounded-2xl border p-2 sm:p-3 ${
                     !rolling && side.won
                       ? 'border-amber-400 bg-amber-950/40'
                       : 'border-slate-700 bg-slate-800/60'
@@ -122,7 +135,7 @@ export const RoundIntroOverlay: React.FC<Props> = ({ state, playerId, myRole, no
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                     {side.label}
                   </div>
-                  <div className="flex justify-center gap-2">
+                  <div className="flex justify-center gap-1.5 pt-2 sm:gap-2">
                     {side.dice.map((d, i) => (
                       <Die
                         key={i}

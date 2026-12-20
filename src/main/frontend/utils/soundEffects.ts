@@ -99,6 +99,62 @@ class SoundEngine {
     osc.stop(now + 0.13);
   }
 
+  public playDiceRoll() {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    // A handful of short, slightly random "clacks", like dice bouncing on a table.
+    for (let i = 0; i < 9; i++) {
+      const start = ctx.currentTime + i * 0.17 + Math.random() * 0.03;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(220 + Math.random() * 160, start);
+      gain.gain.setValueAtTime(0.05 * (1 - i / 11), start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.05);
+    }
+  }
+
+  public playRoundStart() {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    [523.25, 783.99].forEach((freq, idx) => {
+      const start = ctx.currentTime + idx * 0.12;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.12, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.3);
+    });
+  }
+
+  public playTick() {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(1000, now);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  }
+
   public playVictory() {
     const ctx = this.getContext();
     if (!ctx) return;

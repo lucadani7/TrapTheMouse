@@ -26,6 +26,7 @@ import {
   CalendarClock,
 } from 'lucide-react';
 import { GameEndpoint } from 'Frontend/generated/endpoints';
+import { ActionOnLostSubscription } from '@vaadin/hilla-frontend';
 import type GameStateDto from 'Frontend/generated/com/lucadani/trapthemouse/dto/GameStateDto';
 import type CellDto from 'Frontend/generated/com/lucadani/trapthemouse/dto/CellDto';
 import Difficulty from 'Frontend/generated/com/lucadani/trapthemouse/model/Difficulty';
@@ -76,6 +77,7 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [showForfeitConfirm, setShowForfeitConfirm] = useState(false);
   const [forfeiting, setForfeiting] = useState(false);
+  const [connectionLost, setConnectionLost] = useState(false);
 
   const [activeHint, setActiveHint] = useState<HintSuggestion | null>(null);
   const [hintsUsedCount, setHintsUsedCount] = useState(0);
@@ -121,6 +123,7 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
     let cancelled = false;
     const sub = GameEndpoint.subscribeToGame(gameId).onNext((updatedState) => {
       if (cancelled) return;
+      setConnectionLost(false);
       setGameState(updatedState);
       setNowMs(Date.now());
       setHistory((prev) => {
@@ -138,8 +141,35 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
       });
     });
 
+    // If the connection drops, show a banner and let Hilla re-establish the subscription; the
+    // server replays the latest state, so the board catches up as soon as we are back.
+    sub.onSubscriptionLost(() => {
+      if (!cancelled) setConnectionLost(true);
+      return ActionOnLostSubscription.RESUBSCRIBE;
+    });
+
+    // Also re-sync when the browser comes back online or the tab becomes visible again.
+    const resync = () => {
+      if (cancelled || document.visibilityState === 'hidden') return;
+      GameEndpoint.getGameState(gameId)
+        .then((fresh) => {
+          if (!cancelled && fresh) {
+            setConnectionLost(false);
+            setGameState(fresh);
+            setNowMs(Date.now());
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setConnectionLost(true);
+        });
+    };
+    window.addEventListener('online', resync);
+    document.addEventListener('visibilitychange', resync);
+
     return () => {
       cancelled = true;
+      window.removeEventListener('online', resync);
+      document.removeEventListener('visibilitychange', resync);
       try {
         const anySub = sub as unknown as { cancel?: () => void; unsubscribe?: () => void };
         if (typeof anySub?.cancel === 'function') {
@@ -311,12 +341,33 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
       ? Math.min(100, Math.max(0, (matchRemainingMs / (totalMatchSec * 1000)) * 100))
       : 0;
 
+  const turnSecondsLeft =
+    isLiveMultiplayerMatch && !gameState.roundIntroEndsAtEpochMs
+      ? gameState.turnDeadlineEpochMs
+        ? Math.max(0, Math.ceil((gameState.turnDeadlineEpochMs - nowMs) / 1000))
+        : null
+      : isLiveMultiplayerMatch &&
+        gameState.roundIntroEndsAtEpochMs &&
+        nowMs >= gameState.roundIntroEndsAtEpochMs &&
+        gameState.turnDeadlineEpochMs
+      ? Math.max(0, Math.ceil((gameState.turnDeadlineEpochMs - nowMs) / 1000))
+      : null;
+
   const mySeriesWins =
     gameState.player1Id === playerId ? gameState.player1SeriesWins : gameState.player2SeriesWins;
   const oppSeriesWins =
     gameState.player1Id === playerId ? gameState.player2SeriesWins : gameState.player1SeriesWins;
+  // Only signed-in players have a profile, so only they can win or lose PvP points.
+  const myAccountRanked =
+    gameState.player1Id === playerId ? gameState.player1Ranked : gameState.player2Ranked;
   const myPvpDelta =
     gameState.player1Id === playerId ? gameState.player1PvpDelta : gameState.player2PvpDelta;
+
+  useEffect(() => {
+    if (turnSecondsLeft !== null && turnSecondsLeft > 0 && turnSecondsLeft <= 2 && isMyTurn) {
+      soundEngine.playTick();
+    }
+  }, [turnSecondsLeft, isMyTurn]);
 
   const iAmDeserter =
     Boolean(gameState.forfeitedByPlayerId) && gameState.forfeitedByPlayerId === playerId;
@@ -677,10 +728,14 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
 
                 {gameState.mode === GameMode.MULTIPLAYER && (
                   <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-extrabold text-white">
-                    {myPvpDelta > 0
+                    {!myAccountRanked
+                      ? 'Guest — no PvP points'
+                      : myPvpDelta > 0
                       ? `+${myPvpDelta} PvP pts`
                       : myPvpDelta === 0
-                      ? '0 pts (Protected Floor)'
+                      ? iWonMatch
+                        ? '0 PvP pts'
+                        : '0 pts (Protected Floor)'
                       : `${myPvpDelta} PvP pts`}
                   </span>
                 )}
@@ -745,6 +800,18 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
 
             {matchSecondsLeft !== null && (
               <div className="flex items-center gap-2">
+                {turnSecondsLeft !== null && (
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-extrabold ${
+                      turnSecondsLeft <= 2
+                        ? 'animate-pulse bg-rose-500/25 text-rose-300'
+                        : 'bg-slate-800 text-slate-300'
+                    }`}
+                    title="Time left for this turn"
+                  >
+                    Turn {turnSecondsLeft}s
+                  </span>
+                )}
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-xs font-extrabold ${
                     matchSecondsLeft <= 5
@@ -775,6 +842,15 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
               />
             </div>
           )}
+        </div>
+      )}
+
+      {connectionLost && (
+        <div
+          role="status"
+          className="rounded-xl border border-amber-500/40 bg-amber-950/50 px-4 py-2 text-center text-xs font-semibold text-amber-200"
+        >
+          Connection lost — reconnecting… The game keeps running on the server.
         </div>
       )}
 

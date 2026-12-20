@@ -28,6 +28,9 @@ import reactor.core.publisher.Flux;
 
 @Service
 public class GameService {
+
+  private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GameService.class);
+
   private record QueuedPlayer(
       String playerId,
       Difficulty preferredDifficulty,
@@ -112,6 +115,11 @@ public class GameService {
     GameSession session =
         new GameSession(GameMode.MULTIPLAYER, effectiveDifficulty, board, creatorId, effectiveRole);
     AuthenticatedPlayerContext.currentUser().ifPresent(session::setCreatorAccount);
+    log.info(
+        "Multiplayer room {} created by {} (signed in: {})",
+        session.getGameId(),
+        creatorId,
+        session.getPlayer1Account() != null);
     sessions.put(session.getGameId(), session);
     session.emitCurrentState();
     return session.toDto();
@@ -126,6 +134,7 @@ public class GameService {
         throw new IllegalStateException(
             "Cannot join match: game is already full, invalid, or not in MULTIPLAYER mode.");
       }
+      log.info("Player {} joined room {} (signed in: {})", playerId, gameId, account != null);
       session.touch();
       session.emitCurrentState();
       return session.toDto();
@@ -181,6 +190,13 @@ public class GameService {
           new GameSession(GameMode.MULTIPLAYER, effectiveDiff, board, playerId, myRole);
       session.setCreatorAccount(myAccount);
       session.joinSecondPlayer(opponent.playerId(), opponent.account());
+      log.info(
+          "Quick Match room {}: {} (signed in: {}) vs {} (signed in: {})",
+          session.getGameId(),
+          playerId,
+          myAccount != null,
+          opponent.playerId(),
+          opponent.account() != null);
       sessions.put(session.getGameId(), session);
       session.emitCurrentState();
 
@@ -418,6 +434,11 @@ public class GameService {
         }
       }
 
+      log.info(
+          "Saving multiplayer result for room {}: trapper account={}, mouse account={}",
+          session.getGameId(),
+          session.getTrapperAccount() != null,
+          session.getMouseAccount() != null);
       playerStatsService.recordMultiplayerMatch(
           session.getTrapperAccount(),
           session.getMouseAccount(),
