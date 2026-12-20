@@ -7,7 +7,7 @@ define LOAD_ENV
 	set -a && [ -f "$(ENV_FILE)" ] && . "./$(ENV_FILE)" && set +a
 endef
 
-.PHONY: help db-init db-up db-down db-reset db-status kill-vite run test
+.PHONY: help db-init db-up db-down db-reset db-status kill-vite run test test-quick format check
 
 help:
 	@echo "Targets:"
@@ -18,7 +18,10 @@ help:
 	@echo "  make db-status   - Show Flyway schema history"
 	@echo "  make kill-vite   - Stop stray Vite dev server processes for this project"
 	@echo "  make run         - Start DB, clean Vite lock, and run Spring Boot"
-	@echo "  make test        - Run Maven test suite (Testcontainers)"
+	@echo "  make test        - Run Maven test suite with clean (Testcontainers)"
+	@echo "  make test-quick  - Run tests without clean (safe while the app is running)"
+	@echo "  make format      - Apply Spotless formatting"
+	@echo "  make check       - Same checks as CI: spotless:check + tests (no clean)"
 
 db-init:
 	@if [ ! -f "$(ENV_FILE)" ]; then \
@@ -61,3 +64,12 @@ run: db-up kill-vite
 
 test:
 	mvn clean test
+
+test-quick:
+	mvn test
+
+format:
+	mvn spotless:apply
+
+check:
+	mvn spotless:check test
