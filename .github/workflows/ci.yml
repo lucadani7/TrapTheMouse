@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch/PR cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      # Vaadin/Hilla needs Node for the frontend build; the runner's Docker is used by Testcontainers.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Runs first, on a clean checkout, so Vaadin-generated files cannot affect the result.
+      - name: Check formatting (Spotless)
+        run: ./mvnw -B -ntp spotless:check
+
+      - name: Run tests
+        run: ./mvnw -B -ntp test
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore
