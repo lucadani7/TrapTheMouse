@@ -303,15 +303,17 @@ const LobbyInner: React.FC<
                   </div>
                   <button
                     type="button"
-                    disabled={loading || isSearchingMatch || !dailyStatus.waveOpen || dailyStatus.alreadyAttemptedToday}
+                    disabled={loading || isSearchingMatch || !isSignedIn || !dailyStatus.waveOpen || dailyStatus.alreadyAttemptedToday}
                     onClick={onStartDailyPuzzle}
                     className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition ${
-                      dailyStatus.waveOpen && !dailyStatus.alreadyAttemptedToday
+                      isSignedIn && dailyStatus.waveOpen && !dailyStatus.alreadyAttemptedToday
                         ? 'bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 text-slate-950 shadow-lg shadow-indigo-500/30 hover:brightness-110 cursor-pointer'
                         : 'border border-indigo-400/40 bg-indigo-950/90 text-indigo-100 cursor-not-allowed'
                     }`}
                   >
-                    {dailyStatus.solvedToday
+                    {!isSignedIn
+                      ? 'Sign in to play'
+                      : dailyStatus.solvedToday
                       ? 'Completed Today ✓'
                       : dailyStatus.alreadyAttemptedToday
                       ? 'Attempt Used Today'

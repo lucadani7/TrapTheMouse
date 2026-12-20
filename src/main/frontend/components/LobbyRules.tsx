@@ -167,8 +167,9 @@ export function LobbyRules({ status, league }: { status: DailyPuzzleStatusDto | 
           <h3 className="text-lg text-indigo-300">Global Daily Challenge</h3>
           <p>
             You can start the challenge only during one of three one-hour waves each day.
-            Everyone gets <strong>one attempt per UTC day</strong>, not one per wave, on the same
-            board and without tactics hints.
+            You need to be <strong>signed in</strong>: the attempt is tied to your account, so
+            guests cannot play it. Each player gets <strong>one attempt per UTC day</strong>, not
+            one per wave, on the same board and without tactics hints.
           </p>
           <table className="w-full max-w-md text-left text-sm">
             <thead>

@@ -60,6 +60,14 @@ public class GameService {
   }
 
   public GameStateDto startDailyPuzzleGame(String playerId) {
+    // A guest has no identity the server can trust (the playerId comes from the browser and a new
+    // tab or cleared storage gives a new one), so the one daily attempt is tied to an account.
+    var accountOpt = AuthenticatedPlayerContext.currentUser();
+    if (accountOpt.isEmpty()) {
+      throw new IllegalStateException(
+          "Sign in to play the Daily Challenge. Your one attempt per day is tied to your account.");
+    }
+
     ZonedDateTime nowUtc = ZonedDateTime.now(ZoneOffset.UTC);
     int hour = nowUtc.getHour();
     if (hour != 3 && hour != 12 && hour != 21) {
@@ -68,9 +76,7 @@ public class GameService {
     }
 
     String todayStr = nowUtc.toLocalDate().toString();
-    var accountOpt = AuthenticatedPlayerContext.currentUser();
-    String accountKey =
-        accountOpt.map(AuthenticatedPlayerContext.ClerkUserInfo::userId).orElse(playerId);
+    String accountKey = accountOpt.get().userId();
     String attemptKey = todayStr + ":" + accountKey;
 
     DailyPuzzleStatusDto statusDto =
@@ -552,6 +558,11 @@ public class GameService {
       case HexBoard b when b.isMouseTrapped() -> GameStatus.PLAYER_WON;
       default -> GameStatus.IN_PROGRESS;
     };
+  }
+
+  /** Gives tests access to the live session, e.g. to expire timers without sleeping. */
+  GameSession sessionForTesting(String gameId) {
+    return getSessionOrThrow(gameId);
   }
 
   private GameSession getSessionOrThrow(String gameId) {

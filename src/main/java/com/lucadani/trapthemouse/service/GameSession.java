@@ -242,6 +242,22 @@ public class GameSession {
     startMatchTimers(introMs);
   }
 
+  /** Test hook: makes the current turn timer run out on the next scheduler tick. */
+  void expireTurnTimerNow() {
+    this.turnDeadlineEpochMs = System.currentTimeMillis() - 1;
+  }
+
+  /** Test hook: makes the round timer run out on the next scheduler tick. */
+  void expireMatchTimerNow() {
+    this.matchDeadlineEpochMs = System.currentTimeMillis() - 1;
+  }
+
+  /** Test hook: ends the pause before a round and starts both clocks right away. */
+  void skipRoundIntro() {
+    this.roundIntroEndsAtEpochMs = null;
+    startMatchTimers();
+  }
+
   public boolean isInRoundIntro() {
     return roundIntroEndsAtEpochMs != null && System.currentTimeMillis() < roundIntroEndsAtEpochMs;
   }
