@@ -131,10 +131,20 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                       <Award className="h-2.5 w-2.5" />
                       {cloudStats?.league ?? 'League unavailable'}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                      <Sparkles className="h-2.5 w-2.5" />
-                      Cloud Synced
-                    </span>
+                    {cloudStats ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                        <Sparkles className="h-2.5 w-2.5" />
+                        Cloud Synced
+                      </span>
+                    ) : (
+                      <span
+                        title="The server did not recognise your account, so matches will not be saved. Try reloading the page."
+                        className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300"
+                      >
+                        <Sparkles className="h-2.5 w-2.5" />
+                        Not synced
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
