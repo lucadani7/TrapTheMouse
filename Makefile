@@ -10,7 +10,7 @@ define LOAD_ENV
 	set -a && { [ ! -f ".env" ] || . "./.env"; } && [ -f "$(ENV_FILE)" ] && . "./$(ENV_FILE)" && set +a
 endef
 
-.PHONY: help db-init db-up db-down db-reset db-status kill-vite run stop restart test test-quick format check
+.PHONY: help db-init db-up db-down db-reset db-status kill-vite run stop restart test test-quick format check docker-build docker-run
 
 help:
 	@echo "Targets:"
@@ -23,6 +23,8 @@ help:
 	@echo "  make run         - Start DB, clean Vite lock, and run Spring Boot"
 	@echo "  make stop        - Stop the app listening on port 8080 (and stray Vite processes)"
 	@echo "  make restart     - Stop the app, then start it again (make run)"
+	@echo "  make docker-build - Build the production Docker image (trapthemouse:local)"
+	@echo "  make docker-run   - Run that image against the local database on port 8080"
 	@echo "  make test        - Run Maven test suite with clean (Testcontainers)"
 	@echo "  make test-quick  - Run tests without clean (safe while the app is running)"
 	@echo "  make format      - Apply Spotless formatting"
@@ -99,3 +101,18 @@ stop: kill-vite
 
 restart: stop
 	@$(MAKE) run
+
+IMAGE ?= trapthemouse:local
+
+docker-build:
+	@KEY=$$(grep -E '^VITE_CLERK_PUBLISHABLE_KEY=' .env 2>/dev/null | cut -d= -f2-); \
+	if [ -z "$$KEY" ]; then echo "WARNING: VITE_CLERK_PUBLISHABLE_KEY not found in .env; sign-in will be disabled in the image"; fi; \
+	docker build --build-arg VITE_CLERK_PUBLISHABLE_KEY="$$KEY" -t $(IMAGE) .
+
+# Runs the production image. The database is the one from `make db-up`, reached through the host.
+docker-run: db-up
+	@$(MAKE) stop
+	@$(LOAD_ENV) && docker run --rm -p 8080:8080 \
+		-e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5433/$(DB_NAME) \
+		-e SPRING_DATASOURCE_USERNAME -e SPRING_DATASOURCE_PASSWORD -e CLERK_ISSUER_URI \
+		$(IMAGE)
