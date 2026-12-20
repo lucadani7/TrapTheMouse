@@ -223,6 +223,10 @@ public class GameService {
         return session.toDto();
       }
 
+      if (session.getMode() == GameMode.MULTIPLAYER && session.isInRoundIntro()) {
+        throw new IllegalStateException("The next round is about to start. Get ready!");
+      }
+
       validatePlayerTurn(session, playerId);
       HexCoord target = new HexCoord(row, col);
 

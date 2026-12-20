@@ -28,6 +28,7 @@ import type UserStatsDto from 'Frontend/generated/com/lucadani/trapthemouse/dto/
 import Difficulty from 'Frontend/generated/com/lucadani/trapthemouse/model/Difficulty';
 import PlayerRole from 'Frontend/generated/com/lucadani/trapthemouse/domain/PlayerRole';
 import { LobbyBackdrop3D } from './LobbyBackdrop3D';
+import { AuthStatusPill } from './AuthStatusPill';
 import { AccountAndLeaderboardPanel } from './AccountAndLeaderboardPanel';
 import { LobbyRules } from './LobbyRules';
 import { lobbyCard } from './lobbyStyles';
@@ -232,7 +233,20 @@ const LobbyInner: React.FC<
 
       <div className="relative z-10 mx-auto w-full max-w-4xl space-y-6 py-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-3xl font-bold text-white sm:text-4xl">Trap the Mouse</h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-bold text-white sm:text-4xl">Trap the Mouse</h1>
+            {HAS_CLERK_KEY ? (
+              <AuthStatusPill />
+            ) : (
+              <span
+                role="status"
+                title="VITE_CLERK_PUBLISHABLE_KEY is not set, so sign-in is disabled"
+                className="rounded-full border border-slate-600 bg-slate-800/80 px-3 py-1 text-xs font-bold text-slate-300"
+              >
+                Guest only (sign-in not configured)
+              </span>
+            )}
+          </div>
           <nav aria-label="Lobby" className="flex rounded-full border border-slate-700 bg-slate-900 p-1">
             {(['Home', 'Rules'] as const).map((name) => (
               <button
@@ -420,7 +434,7 @@ const LobbyInner: React.FC<
               <div className="space-y-3">
                 <h3 className="text-lg text-white">Quick Match</h3>
                 <span className="inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-200">
-                  Your tier: {isSignedIn ? cloudStats?.league ?? 'Unavailable' : 'Unranked'} • ±1 matching off
+                  Your league: {isSignedIn ? cloudStats?.league ?? 'Unavailable' : 'Unranked'} • Matched by difficulty only
                 </span>
                 <p className="text-sm text-slate-300">Arena difficulty: {arena}</p>
                 {!isSearchingMatch ? (

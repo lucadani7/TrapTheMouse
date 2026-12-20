@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Outlet } from 'react-router';
 import { ClerkProvider, useAuth } from '@clerk/react';
 import { registerClerkTokenGetter } from '../utils/clerkClientBridge';
+import '../styles.css';
 
 const CLERK_PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
 
@@ -28,7 +29,10 @@ export default function MainLayout() {
   }
 
   return (
-    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY}>
+    <ClerkProvider
+      publishableKey={CLERK_PUBLISHABLE_KEY}
+      appearance={{ options: { socialButtonsVariant: 'blockButton' } }}
+    >
       <ClerkAuthBridge>
         <Outlet />
       </ClerkAuthBridge>

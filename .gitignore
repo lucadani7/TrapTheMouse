@@ -5,6 +5,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 *.env
+.local-db.env
 
 ### STS ###
 .apt_generated
@@ -34,3 +35,6 @@ build/
 ### VS Code ###
 .vscode/
 data/
+
+### Vaadin (regenerated on every build) ###
+src/main/frontend/generated/

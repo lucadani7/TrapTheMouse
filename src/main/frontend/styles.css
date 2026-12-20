@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --font-body: 'Nunito', sans-serif;
+  --font-display: 'Fredoka', sans-serif;
+  --lumo-font-family: var(--font-body);
+}
+
+body, input, select, textarea {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6, button, vaadin-button {
+  font-family: var(--font-display);
+}

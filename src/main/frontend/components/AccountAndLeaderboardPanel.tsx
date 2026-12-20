@@ -1,9 +1,10 @@
 import { getLeagueBadgeStyle } from './lobbyStyles';
 import forfeit1953Img from '../assets/forfeit-1953.png';
 import React, { useState } from 'react';
-import { SignInButton, UserButton, useUser } from '@clerk/react';
+import { SignInButton, SignOutButton, UserButton, useUser } from '@clerk/react';
 import {
   LogIn,
+  LogOut,
   ShieldAlert,
   Trophy,
   Swords,
@@ -33,7 +34,7 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
   leaderboard,
   onConfirmDiscardGuest,
 }) => {
-  const { isSignedIn, user } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
   const [showGuestWarningModal, setShowGuestWarningModal] = useState(false);
   const [showDeclassified1953, setShowDeclassified1953] = useState(false);
 
@@ -55,7 +56,9 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
             : 'border-white/10 bg-slate-900/65'
         }`}
       >
-        {!isSignedIn ? (
+        {!isLoaded ? (
+          <p role="status" className="text-sm text-slate-400">Checking your session…</p>
+        ) : !isSignedIn ? (
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -154,16 +157,27 @@ export const AccountAndLeaderboardPanel: React.FC<AccountAndLeaderboardPanelProp
                 </div>
               </div>
 
-              {isExiledInDmz && (
-                <button
-                  type="button"
-                  onClick={() => setShowDeclassified1953((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-200 hover:bg-rose-500/30 cursor-pointer"
-                >
-                  <HelpCircle className="h-3.5 w-3.5" />
-                  {showDeclassified1953 ? 'Hide Case File' : 'Why -1953 pts?'}
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {isExiledInDmz && (
+                  <button
+                    type="button"
+                    onClick={() => setShowDeclassified1953((v) => !v)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-200 hover:bg-rose-500/30 cursor-pointer"
+                  >
+                    <HelpCircle className="h-3.5 w-3.5" />
+                    {showDeclassified1953 ? 'Hide Case File' : 'Why -1953 pts?'}
+                  </button>
+                )}
+                <SignOutButton>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600 bg-slate-800/80 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-200 hover:bg-slate-700 cursor-pointer"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    Sign out
+                  </button>
+                </SignOutButton>
+              </div>
             </div>
 
             {isExiledInDmz && (

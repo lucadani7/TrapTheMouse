@@ -2,6 +2,7 @@ package com.lucadani.trapthemouse.service;
 
 import com.lucadani.trapthemouse.domain.GameMode;
 import com.lucadani.trapthemouse.domain.PlayerRole;
+import com.lucadani.trapthemouse.dto.DiceDuelDto;
 import com.lucadani.trapthemouse.dto.GameStateDto;
 import com.lucadani.trapthemouse.model.Difficulty;
 import com.lucadani.trapthemouse.model.GameStatus;
@@ -17,6 +18,9 @@ import reactor.core.publisher.Sinks;
 public class GameSession {
   public static final int MULTIPLAYER_TURN_SECONDS = 5;
   public static final int MULTIPLAYER_MATCH_SECONDS = 30;
+
+  /** Pause before rounds 2 and 3, so players can see their new role before the clocks start. */
+  public static final int ROUND_INTRO_SECONDS = 4;
 
   private final String gameId;
   private final GameMode mode;
@@ -49,6 +53,8 @@ public class GameSession {
   private int player2PvpDelta = 0;
   private String specialOutcomeTag;
   private String round3DiceSummary;
+  private DiceDuelDto diceDuel;
+  private Long roundIntroEndsAtEpochMs;
   private int dailyAiReward = 0;
   private int dailyDmzPardonDelta = 0;
   private int dailyStreakCount = 0;
@@ -136,6 +142,7 @@ public class GameSession {
     this.totalSeriesMoves += this.movesCount;
 
     if (player1SeriesWins >= 2 || player2SeriesWins >= 2) {
+      this.roundIntroEndsAtEpochMs = null;
       boolean player1WonSeries = player1SeriesWins >= 2;
       String seriesWinnerId = player1WonSeries ? player1Id : player2Id;
       if (seriesWinnerId != null && seriesWinnerId.equals(trapperPlayerId)) {
@@ -168,6 +175,7 @@ public class GameSession {
       this.mousePlayerId = prevTrapperId;
       this.mouseAccount = prevTrapperAcc;
       this.round3DiceSummary = null;
+      this.diceDuel = null;
       this.endReason = "Round 1 complete (1–0) — Roles swapped automatically for Round 2!";
     } else {
       var rng = ThreadLocalRandom.current();
@@ -186,6 +194,7 @@ public class GameSession {
       } while (p1Sum == p2Sum);
 
       boolean p1WinsTrapper = p1Sum > p2Sum;
+      this.diceDuel = new DiceDuelDto(p1d1, p1d2, p2d1, p2d2, rerolls);
       if (p1WinsTrapper) {
         this.trapperPlayerId = this.player1Id;
         this.trapperAccount = this.player1Account;
@@ -214,8 +223,22 @@ public class GameSession {
 
     this.currentTurn = PlayerRole.TRAPPER;
     this.status = GameStatus.IN_PROGRESS;
-    startMatchTimers();
+    startRoundIntro();
     return false;
+  }
+
+  /**
+   * Gives players a short pause to see their new role (and the dice result) before round 2 or 3.
+   * Moves are rejected during the pause and both clocks start only once it has ended.
+   */
+  private void startRoundIntro() {
+    long introMs = ROUND_INTRO_SECONDS * 1000L;
+    this.roundIntroEndsAtEpochMs = System.currentTimeMillis() + introMs;
+    startMatchTimers(introMs);
+  }
+
+  public boolean isInRoundIntro() {
+    return roundIntroEndsAtEpochMs != null && System.currentTimeMillis() < roundIntroEndsAtEpochMs;
   }
 
   public void applyForfeitSweep(String deserterPlayerId) {
@@ -240,8 +263,12 @@ public class GameSession {
   }
 
   public void startMatchTimers() {
+    startMatchTimers(0L);
+  }
+
+  private void startMatchTimers(long delayMs) {
     if (mode == GameMode.MULTIPLAYER && isReadyToStart() && status == GameStatus.IN_PROGRESS) {
-      long now = System.currentTimeMillis();
+      long now = System.currentTimeMillis() + delayMs;
       this.matchDeadlineEpochMs = now + (MULTIPLAYER_MATCH_SECONDS * 1000L);
       this.turnDeadlineEpochMs = now + (MULTIPLAYER_TURN_SECONDS * 1000L);
     } else {
@@ -325,7 +352,10 @@ public class GameSession {
         round3DiceSummary,
         dailyAiReward,
         dailyDmzPardonDelta,
-        dailyStreakCount);
+        dailyStreakCount,
+        roundIntroEndsAtEpochMs,
+        ROUND_INTRO_SECONDS,
+        diceDuel);
   }
 
   public void emitCurrentState() {

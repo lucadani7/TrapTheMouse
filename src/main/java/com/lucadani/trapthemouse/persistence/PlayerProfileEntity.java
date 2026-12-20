@@ -3,6 +3,7 @@ package com.lucadani.trapthemouse.persistence;
 import com.lucadani.trapthemouse.model.Difficulty;
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -51,11 +52,11 @@ public class PlayerProfileEntity {
   @Column(name = "best_daily_puzzle_streak", nullable = false)
   private int bestDailyPuzzleStreak = 0;
 
-  @Column(name = "last_daily_attempted_date", length = 16)
-  private String lastDailyAttemptedDate;
+  @Column(name = "last_daily_attempted_date")
+  private LocalDate lastDailyAttemptedDate;
 
-  @Column(name = "last_daily_solved_date", length = 16)
-  private String lastDailySolvedDate;
+  @Column(name = "last_daily_solved_date")
+  private LocalDate lastDailySolvedDate;
 
   @Column(name = "last_daily_solved_moves")
   private Integer lastDailySolvedMoves;
@@ -147,11 +148,11 @@ public class PlayerProfileEntity {
   }
 
   public String getLastDailyAttemptedDate() {
-    return lastDailyAttemptedDate;
+    return lastDailyAttemptedDate == null ? null : lastDailyAttemptedDate.toString();
   }
 
   public String getLastDailySolvedDate() {
-    return lastDailySolvedDate;
+    return lastDailySolvedDate == null ? null : lastDailySolvedDate.toString();
   }
 
   public Integer getLastDailySolvedMoves() {
@@ -181,7 +182,7 @@ public class PlayerProfileEntity {
   }
 
   public void markDailyPuzzleStarted(String utcDateStr) {
-    this.lastDailyAttemptedDate = utcDateStr;
+    this.lastDailyAttemptedDate = LocalDate.parse(utcDateStr);
     this.updatedAt = Instant.now();
   }
 
@@ -191,21 +192,21 @@ public class PlayerProfileEntity {
       Difficulty difficulty,
       boolean won,
       int movesCount) {
-    this.lastDailyAttemptedDate = utcDateStr;
+    this.lastDailyAttemptedDate = LocalDate.parse(utcDateStr);
     if (!won) {
       this.dailyPuzzleStreak = 0;
       this.updatedAt = Instant.now();
       return new DailyRewardOutcome(0, 0, 0);
     }
 
-    if (yesterdayUtcStr.equals(this.lastDailySolvedDate)) {
+    if (LocalDate.parse(yesterdayUtcStr).equals(lastDailySolvedDate)) {
       this.dailyPuzzleStreak += 1;
-    } else if (!utcDateStr.equals(this.lastDailySolvedDate)) {
+    } else if (!lastDailyAttemptedDate.equals(lastDailySolvedDate)) {
       this.dailyPuzzleStreak = 1;
     }
 
     this.bestDailyPuzzleStreak = Math.max(this.bestDailyPuzzleStreak, this.dailyPuzzleStreak);
-    this.lastDailySolvedDate = utcDateStr;
+    this.lastDailySolvedDate = this.lastDailyAttemptedDate;
     this.lastDailySolvedMoves = movesCount;
     this.lastDailySolvedAt = Instant.now();
 

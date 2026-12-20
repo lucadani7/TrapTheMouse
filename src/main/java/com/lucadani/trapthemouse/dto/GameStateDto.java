@@ -40,7 +40,10 @@ public record GameStateDto(
     @Nullable String round3DiceSummary,
     int dailyAiReward,
     int dailyDmzPardonDelta,
-    int dailyStreakCount) {
+    int dailyStreakCount,
+    @Nullable Long roundIntroEndsAtEpochMs,
+    int roundIntroSeconds,
+    @Nullable DiceDuelDto diceDuel) {
   public static GameStateDto from(
       String gameId,
       GameMode mode,
@@ -70,7 +73,10 @@ public record GameStateDto(
       @Nullable String round3DiceSummary,
       int dailyAiReward,
       int dailyDmzPardonDelta,
-      int dailyStreakCount) {
+      int dailyStreakCount,
+      @Nullable Long roundIntroEndsAtEpochMs,
+      int roundIntroSeconds,
+      @Nullable DiceDuelDto diceDuel) {
     List<CellDto> cellDtos =
         board.getGrid().stream()
             .map(c -> new CellDto(c.coord().row(), c.coord().col(), c.value()))
@@ -106,6 +112,9 @@ public record GameStateDto(
         round3DiceSummary,
         dailyAiReward,
         dailyDmzPardonDelta,
-        dailyStreakCount);
+        dailyStreakCount,
+        roundIntroEndsAtEpochMs,
+        roundIntroSeconds,
+        diceDuel);
   }
 }

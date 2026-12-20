@@ -34,6 +34,7 @@ import PlayerRole from 'Frontend/generated/com/lucadani/trapthemouse/domain/Play
 import GameStatus from 'Frontend/generated/com/lucadani/trapthemouse/model/GameStatus';
 import { GameLobby } from '../components/GameLobby';
 import { HexBoard3D } from '../components/HexBoard3D';
+import { RoundIntroOverlay } from '../components/RoundIntroOverlay';
 import { SafeErrorBoundary } from '../components/SafeErrorBoundary';
 import { getOrCreatePlayerId } from '../utils/playerIdentity';
 import { soundEngine } from '../utils/soundEffects';
@@ -302,7 +303,7 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
   const totalMatchSec = gameState.matchDurationSeconds || 30;
   const matchRemainingMs =
     isLiveMultiplayerMatch && gameState.matchDeadlineEpochMs
-      ? Math.max(0, gameState.matchDeadlineEpochMs - nowMs)
+      ? Math.min(totalMatchSec * 1000, Math.max(0, gameState.matchDeadlineEpochMs - nowMs))
       : null;
   const matchSecondsLeft = matchRemainingMs !== null ? Math.ceil(matchRemainingMs / 1000) : null;
   const matchTimerPercent =
@@ -430,12 +431,33 @@ const ActiveMatchSession: React.FC<ActiveMatchSessionProps> = ({
         </div>
       </div>
 
+      {isLiveMultiplayerMatch && replayIndex === null && gameState.roundIntroEndsAtEpochMs && (
+        <RoundIntroOverlay
+          // Remount for each round so the dice animation restarts.
+          key={gameState.roundNumber}
+          state={gameState}
+          playerId={playerId}
+          myRole={effectivePlayerRole}
+          nowMs={nowMs}
+        />
+      )}
+
       {gameState.mode === GameMode.MULTIPLAYER &&
         gameState.status === GameStatus.IN_PROGRESS &&
-        gameState.round3DiceSummary && (
+        gameState.diceDuel && (
           <div className="flex items-center gap-2.5 rounded-2xl border border-amber-400/50 bg-amber-950/55 px-4 py-2.5 text-xs font-bold text-amber-200">
             <Dices className="h-4 w-4 shrink-0 text-amber-400" />
-            <span>{gameState.round3DiceSummary}</span>
+            <span>
+              Dice Duel: you rolled{' '}
+              {gameState.player1Id === playerId
+                ? gameState.diceDuel.player1Die1 + gameState.diceDuel.player1Die2
+                : gameState.diceDuel.player2Die1 + gameState.diceDuel.player2Die2}
+              , opponent{' '}
+              {gameState.player1Id === playerId
+                ? gameState.diceDuel.player2Die1 + gameState.diceDuel.player2Die2
+                : gameState.diceDuel.player1Die1 + gameState.diceDuel.player1Die2}{' '}
+              → you play {effectivePlayerRole === PlayerRole.TRAPPER ? 'Trapper' : 'Mouse'}.
+            </span>
           </div>
         )}
 
